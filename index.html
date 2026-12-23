@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Phòng Luyện Thi Lịch Sử 12 — Kết Nối Tri Thức</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fef2f2;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #ebf5f0;
+      --warning: #b45309;
+      --warning-soft: #fef6e7;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Briefing Dossier Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .hero-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Summary KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      margin-top: var(--space-xs);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Control Deck */
+    .control-bar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .field select {
+      min-height: 44px;
+      padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .field select:hover {
+      border-color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+    }
+    .btn-danger-ghost {
+      background: transparent;
+      border-color: var(--outline-variant);
+      color: var(--error);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Exam Main Column */
+    .exam-column {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-divider {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Question Card */
+    .q-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .q-card.is-correct {
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .q-card.is-wrong {
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .q-card.is-partial {
+      box-shadow: inset 4px 0 0 var(--warning);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-new {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .badge-review {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .badge-weak {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .badge-topic {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .q-stem {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 72ch;
+    }
+    .q-context {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Multiple Choice Options */
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mc-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .mc-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface-variant);
+    }
+    .mc-opt.selected {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+      font-weight: 600;
+    }
+    .mc-opt.correct-ans {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .mc-opt.wrong-ans {
+      background: var(--error-soft);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+      color: var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .mc-opt.selected .opt-letter {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .mc-opt.correct-ans .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .mc-opt.wrong-ans .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* True / False Statements */
+    .tf-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tf-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    .tf-row.is-right {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .tf-row.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .tf-stmt {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .tf-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-right: var(--space-xs);
+    }
+    .tf-btns {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .tf-btn {
+      min-height: 40px;
+      min-width: 68px;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tf-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .tf-btn.active-true {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .tf-btn.active-false {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .tf-btn.correct-mark {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .tf-btn.wrong-mark {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .explain-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .explain-tf-list {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .aside-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 0.3rem;
+    }
+    .nav-dot {
+      min-height: 32px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .nav-dot:hover { border-color: var(--secondary); }
+    .nav-dot.done {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .nav-dot.right {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .nav-dot.wrong {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .nav-dot.partial {
+      background: var(--primary-container);
+      border-color: var(--tertiary);
+      color: var(--on-primary-container);
+    }
+    .nav-dot.is-weak-marker {
+      box-shadow: inset 0 -3px 0 var(--error);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Result Banner */
+    .result-banner {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .result-banner.hidden { display: none; }
+    .result-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .score-big {
+      font-family: var(--font-headline);
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .result-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Weak Questions Tracker */
+    .weak-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .weak-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.8125rem;
+    }
+    .weak-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .status-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .empty-state {
+      text-align: center;
+      padding: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-md); }
+      .hero-head { grid-template-columns: minmax(0, 1fr); }
+      .mc-options { grid-template-columns: minmax(0, 1fr); }
+      .tf-row { grid-template-columns: minmax(0, 1fr); }
+      .result-breakdown { grid-template-columns: minmax(0, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">LỊCH SỬ 12 · KẾT NỐI TRI THỨC</span>
+          <span class="dossier-meta" id="header-session-meta">LƯỢT THI #1 · 40 CÂU THÍCH ỨNG</span>
+        </div>
+        <div class="dossier-left">
+          <span class="dossier-meta" id="timer-display">THỜI GIAN: 00:00</span>
+        </div>
+      </div>
+      <div class="hero-head">
+        <div>
+          <h1 class="title">Phòng Luyện Thi Lịch Sử 12 Thông Minh</h1>
+          <p class="standfirst">Mỗi lượt 40 câu mới khác biệt (32 Trắc nghiệm nhiều lựa chọn + 8 Đúng/Sai) kết hợp lặp lại ngắt quãng: câu hay sai tự động quay lại nhiều lần cho đến khi thuộc vững.</p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-accent" id="btn-new-exam" onclick="startNewExam()">
+            <i data-lucide="shuffle" aria-hidden="true" width="18" height="18"></i>
+            Tạo đề 40 câu mới
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Summary -->
+    <section class="kpi-grid" aria-label="Tổng quan tiến độ">
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Độ phủ ngân hàng</span>
+          <i data-lucide="layers" aria-hidden="true" width="15" height="15"></i>
+        </div>
+        <div class="figure-value" id="kpi-coverage">0 / 124</div>
+        <div class="progress-track" style="margin-top: var(--space-xs);">
+          <div class="progress-fill" id="kpi-coverage-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Số lượt luyện đã nộp</span>
+          <i data-lucide="check-square" aria-hidden="true" width="15" height="15"></i>
+        </div>
+        <div class="figure-value" id="kpi-sessions">0</div>
+        <div class="figure-sub" id="kpi-avg-score">Điểm trung bình: —</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Câu cần ôn gấp</span>
+          <i data-lucide="repeat" aria-hidden="true" width="15" height="15"></i>
+        </div>
+        <div class="figure-value" id="kpi-weak-count">0</div>
+        <div class="figure-sub">Ưu tiên lặp lại ở đề kế tiếp</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Tiến độ đề hiện tại</span>
+          <i data-lucide="compass" aria-hidden="true" width="15" height="15"></i>
+        </div>
+        <div class="figure-value" id="kpi-current-progress">0 / 40</div>
+        <div class="figure-sub" id="kpi-deck-mix">32 Nhiều lựa chọn · 8 Đúng/Sai</div>
+      </div>
+    </section>
+
+    <!-- Control Bar -->
+    <section class="control-bar" aria-label="Thiết lập đề luyện tập">
+      <div class="control-group">
+        <div class="field">
+          <label for="select-topic">Phạm vi kiến thức</label>
+          <select id="select-topic" onchange="handleConfigChange()">
+            <option value="all">Toàn bộ Lịch sử 12 (Chủ đề 1–6)</option>
+            <option value="1">Chủ đề 1: Thế giới trong &amp; sau Chiến tranh lạnh</option>
+            <option value="2">Chủ đề 2: ASEAN — Những chặng đường lịch sử</option>
+            <option value="3">Chủ đề 3: CMT8 1945 &amp; Kháng chiến bảo vệ Tổ quốc</option>
+            <option value="4">Chủ đề 4: Công cuộc Đổi mới từ 1986 đến nay</option>
+            <option value="5">Chủ đề 5 &amp; 6: Đối ngoại &amp; Dấu ấn Hồ Chí Minh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="select-mode">Chế độ phản hồi</label>
+          <select id="select-mode" onchange="handleModeChange()">
+            <option value="practice">Luyện tập (Hiện đáp án ngay khi chọn)</option>
+            <option value="exam">Thi thử (Chấm điểm khi nộp bài)</option>
+          </select>
+        </div>
+      </div>
+      <div class="control-group">
+        <button type="button" class="btn btn-primary" id="btn-submit-exam" onclick="submitExam()">
+          <i data-lucide="send" aria-hidden="true" width="17" height="17"></i>
+          <span id="btn-submit-label">Nộp bài &amp; Chấm điểm</span>
+        </button>
+        <button type="button" class="btn btn-danger-ghost" id="btn-reset-all" onclick="resetAllProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+          Đặt lại lịch sử
+        </button>
+      </div>
+    </section>
+
+    <!-- Result Banner (shown after submit) -->
+    <section class="result-banner hidden" id="result-banner" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <span class="dossier-pill">KẾT QUẢ LƯỢT THI</span>
+          <h2 class="section-heading" style="margin-top: var(--space-xs);" id="result-summary-title">Đã hoàn thành 40 câu</h2>
+          <p class="status-note" id="result-summary-note"></p>
+        </div>
+        <div style="text-align: right;">
+          <div class="score-big" id="result-score-ten">0.00 / 10</div>
+          <div class="figure-sub" id="result-raw-count">0/40 câu đạt tối đa</div>
+        </div>
+      </div>
+      <div class="result-breakdown">
+        <div class="aside-card">
+          <span class="figure-label">Phần I — Nhiều lựa chọn (32 câu)</span>
+          <strong id="result-mc-stat" style="font-size: 1.125rem;">0 / 32 đúng</strong>
+        </div>
+        <div class="aside-card">
+          <span class="figure-label">Phần II — Đúng / Sai (8 câu × 4 ý)</span>
+          <strong id="result-tf-stat" style="font-size: 1.125rem;">0 / 32 ý đúng</strong>
+        </div>
+        <div class="aside-card">
+          <span class="figure-label">Cập nhật bộ nhớ thích ứng</span>
+          <strong id="result-srs-stat" style="font-size: 1.125rem;">0 câu vào kho hay sai</strong>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+        <button type="button" class="btn btn-primary" onclick="startNewExam()">
+          <i data-lucide="arrow-right" aria-hidden="true" width="17" height="17"></i>
+          Làm đề 40 câu tiếp theo (Ưu tiên câu chưa gặp &amp; câu hay sai)
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="scrollToFirstWrong()">
+          Xem lại các câu làm sai
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="workspace-grid">
+      <main class="exam-column" id="exam-container">
+        <section aria-labelledby="sec-mc-title">
+          <div class="section-divider">
+            <h2 class="section-heading" id="sec-mc-title">
+              <span class="index-num">PHẦN I</span>
+              Trắc nghiệm nhiều lựa chọn (32 câu)
+            </h2>
+            <span class="dossier-meta">0,1875 điểm / câu · Chọn 1 phương án đúng nhất</span>
+          </div>
+          <div class="q-list" id="mc-list" style="margin-top: var(--space-md);"></div>
+        </section>
+
+        <section aria-labelledby="sec-tf-title">
+          <div class="section-divider">
+            <h2 class="section-heading" id="sec-tf-title">
+              <span class="index-num">PHẦN II</span>
+              Trắc nghiệm Đúng / Sai (8 câu — 32 lệnh hỏi)
+            </h2>
+            <span class="dossier-meta">0,50 điểm / câu · Đúng 4 ý đạt trọn điểm</span>
+          </div>
+          <div class="q-list" id="tf-list" style="margin-top: var(--space-md);"></div>
+        </section>
+      </main>
+
+      <aside class="sidebar" aria-label="Bảng điều hướng và theo dõi câu sai">
+        <div class="aside-box">
+          <h3 class="aside-title">
+            <span>Bảng câu hỏi (40 câu)</span>
+            <span class="dossier-meta" id="nav-answered-count">0/40</span>
+          </h3>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background: var(--secondary-soft); border: 1px solid var(--secondary);"></span>Đã chọn</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--positive);"></span>Đúng</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--error);"></span>Sai</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--primary-container);"></span>Đúng 1 phần</span>
+          </div>
+          <div>
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Phần I: Câu 1 – 32</div>
+            <div class="nav-grid" id="nav-mc"></div>
+          </div>
+          <div>
+            <div class="dossier-meta" style="margin-bottom: var(--space-xs);">Phần II: Câu 33 – 40 (Đúng/Sai)</div>
+            <div class="nav-grid" id="nav-tf"></div>
+          </div>
+        </div>
+
+        <div class="aside-card">
+          <h3 class="aside-title">
+            <span>Cấu trúc đề hiện tại</span>
+          </h3>
+          <p class="status-note" id="deck-composition-note">Đang khởi tạo bộ đề thích ứng…</p>
+        </div>
+
+        <div class="aside-card">
+          <h3 class="aside-title">
+            <span>Kho câu hay sai cần nhớ</span>
+            <span class="badge badge-weak" id="weak-badge-count">0 câu</span>
+          </h3>
+          <p class="status-note">Câu bạn trả lời sai sẽ tăng trọng số lặp lại. Trả lời đúng liên tiếp 2 lần để xóa khỏi danh sách hay sai.</p>
+          <div class="weak-list" id="weak-list-container">
+            <div class="empty-state">Chưa có câu sai nào. Hãy hoàn thành một lượt luyện tập để hệ thống bắt đầu theo dõi điểm yếu của bạn.</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+      <span class="dossier-meta">Nguồn kiến thức: Chương trình Lịch sử 12 — Bộ sách Kết nối tri thức với cuộc sống &amp; Ma trận đề kiểm tra GDPT 2018</span>
+      <span class="dossier-meta">Tự động lưu tiến độ học tập</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // NGÂN HÀNG CÂU HỎI LỊCH SỬ 12 KẾT NỐI TRI THỨC (100 CÂU MC + 24 CÂU Đ/S)
+    // =========================================================================
+    const TOPIC_NAMES = {
+      1: `Chủ đề 1: Thế giới trong & sau Chiến tranh lạnh`,
+      2: `Chủ đề 2: ASEAN — Chặng đường lịch sử`,
+      3: `Chủ đề 3: CMT8 & Kháng chiến (1945–nay)`,
+      4: `Chủ đề 4: Công cuộc Đổi mới (1986–nay)`,
+      5: `Chủ đề 5 & 6: Đối ngoại & Hồ Chí Minh`
+    };
+
+    const MC_BANK = [
+      // --- CHỦ ĐỀ 1 (Bài 1, 2, 3) ---
+      { id:`mc001`, t:1, q:`Sự kiện nào sau đây chính thức mở đầu quá trình thành lập tổ chức Liên hợp quốc?`, o:[`Hội nghị I-an-ta (2/1945) thống nhất thành lập tổ chức quốc tế mới`,`Hội nghị Pốt-xđam (7/1945) phân chia khu vực chiếm đóng nước Đức`,`Hội nghị Tê-hê-ran (1943) bàn về việc mở mặt trận thứ hai`,`Lễ kí kết Hiệp ước Pa-ri (1947) giải quyết vấn đề châu Âu`], a:0, e:`Tại Hội nghị I-an-ta (2/1945), ba cường quốc Liên Xô, Mỹ, Anh đã thống nhất thành lập tổ chức Liên hợp quốc nhằm duy trì hòa bình, an ninh quốc tế.` },
+      { id:`mc002`, t:1, q:`Ngày 24/10 hàng năm được chọn làm "Ngày Liên hợp quốc" vì đây là ngày`, o:[`Hiến chương Liên hợp quốc chính thức có hiệu lực (24/10/1945)`,`50 nước kí Hiến chương Liên hợp quốc tại Xan Phran-xi-xcô`,`Hội nghị I-an-ta thông qua tuyên bố về châu Âu tự do`,`Đại hội đồng Liên hợp quốc họp phiên đầu tiên tại Luân Đôn`], a:0, e:`Ngày 24/10/1945, sau khi các nước thành viên phê chuẩn, Hiến chương Liên hợp quốc chính thức có hiệu lực.` },
+      { id:`mc003`, t:1, q:`Cơ quan nào của Liên hợp quốc giữ vai trò trọng yếu hàng đầu trong việc duy trì hòa bình và an ninh quốc tế?`, o:[`Hội đồng Bảo an`,`Đại hội đồng`,`Ban Thư kí`,`Hội đồng Quản thác`], a:0, e:`Hội đồng Bảo an gồm 5 nước Ủy viên thường trực (Mỹ, Anh, Pháp, Liên Xô/Nga, Trung Quốc) chịu trách nhiệm chính duy trì hòa bình và an ninh quốc tế.` },
+      { id:`mc004`, t:1, q:`Nguyên tắc hoạt động nào sau đây của Liên hợp quốc đảm bảo sự bình đẳng giữa các quốc gia thành viên?`, o:[`Bình đẳng về chủ quyền của tất cả các quốc gia thành viên`,`Giải quyết mọi tranh chấp bằng biện pháp quân sự tập thể`,`Trao quyền phủ quyết cho tất cả các quốc gia châu Á`,`Can thiệp vào công việc nội bộ khi kinh tế suy thoái`], a:0, e:`Hiến chương Liên hợp quốc khẳng định nguyên tắc bình đẳng chủ quyền giữa các quốc gia và không can thiệp vào công việc nội bộ của bất kì nước nào.` },
+      { id:`mc005`, t:1, q:`Việt Nam chính thức trở thành thành viên thứ 149 của Liên hợp quốc vào thời gian nào?`, o:[`Ngày 20/9/1977`,`Ngày 28/7/1995`,`Ngày 11/1/2007`,`Ngày 30/4/1975`], a:0, e:`Ngày 20/9/1977, Việt Nam chính thức gia nhập Liên hợp quốc, trở thành thành viên thứ 149.` },
+      { id:`mc006`, t:1, q:`Theo quyết định của Hội nghị I-an-ta (2/1945), khu vực nào sau đây thuộc phạm vi ảnh hưởng của Liên Xô?`, o:[`Đông Âu, Đông Đức và phần phía Đông Béc-lin`,`Tây Âu, Tây Đức và phần phía Tây Béc-lin`,`Nhật Bản và khu vực Nam Triều Tiên`,`Các nước Đông Nam Á thuộc địa của Pháp và Anh`], a:0, e:`Hội nghị I-an-ta phân chia phạm vi ảnh hưởng ở châu Âu: Liên Xô đóng quân ở Đông Đức, Đông Béc-lin và các nước Đông Âu.` },
+      { id:`mc007`, t:1, q:`Theo thỏa thuận tại Hội nghị I-an-ta (2/1945), quân đội nước nào làm nhiệm vụ giải giáp quân Nhật ở Nhật Bản?`, o:[`Quân đội Mỹ`,`Quân đội Liên Xô`,`Quân đội Anh và Pháp`,`Quân đội Trung Hoa Dân quốc`], a:0, e:`Theo thỏa thuận I-an-ta, quân đội Mỹ chiếm đóng và giải giáp quân Nhật tại Nhật Bản.` },
+      { id:`mc008`, t:1, q:`Sự kiện nào năm 1947 được xem là khởi đầu cho chính sách Chiến tranh lạnh của Mỹ đối với Liên Xô?`, o:[`Thông điệp của Tổng thống Tru-man đọc trước Quốc hội Mỹ (3/1947)`,`Sự ra đời của Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO)`,`Liên Xô thử thành công bom nguyên tử lần đầu tiên`,`Sự thành lập nước Cộng hòa Dân chủ Đức ở Đông Âu`], a:0, e:`Tháng 3/1947, Tổng thống Mỹ Tru-man đưa ra Học thuyết Tru-man, chính thức khởi phát cuộc Chiến tranh lạnh chống Liên Xô và các nước XHCN.` },
+      { id:`mc009`, t:1, q:`Việc thành lập NATO (1949) và Tổ chức Hiệp ước Vác-sa-va (1955) đã tác động trực tiếp như thế nào đến cục diện thế giới?`, o:[`Xác lập sự đối đầu gay gắt giữa hai khối quân sự đối lập ở châu Âu và thế giới`,`Chấm dứt hoàn toàn nguy cơ bùng nổ chiến tranh cục bộ ở châu Á`,`Mở ra thời kì hòa dịu và hợp tác toàn diện giữa Mỹ và Liên Xô`,`Đánh dấu sự tan rã của hệ thống thuộc địa chủ nghĩa thực dân`], a:0, e:`NATO (1949) và Vác-sa-va (1955) là hai liên minh quân sự đối đầu trực tiếp, xác lập cục diện hai cực, hai phe.` },
+      { id:`mc010`, t:1, q:`Kế hoạch Mác-san (1947) do Mỹ đề ra nhằm mục đích chủ yếu nào sau đây?`, o:[`Giúp Tây Âu phục hồi kinh tế và tập hợp các nước này vào liên minh chống Liên Xô`,`Hỗ trợ các nước Đông Âu chuyển đổi sang nền kinh tế thị trường`,`Xây dựng hệ thống căn cứ quân sự chung ở khu vực Nam Mỹ`,`Cung cấp viện trợ không hoàn lại cho phong trào giải phóng dân tộc`], a:0, e:`Kế hoạch Phục hưng châu Âu (Kế hoạch Mác-san) giúp Tây Âu phục hồi kinh tế, đồng thời lôi kéo Tây Âu vào quỹ đạo liên minh chống Liên Xô.` },
+      { id:`mc011`, t:1, q:`Sự kiện nào sau đây đánh dấu bước chuyển biến từ đối đầu sang đối thoại giữa hai siêu cường Xô – Mỹ vào năm 1975?`, o:[`33 nước châu Âu cùng Mỹ và Ca-na-đa kí Định ước Hen-xin-ki`,`Hội nghị cấp cao giữa Goóc-ba-chốp và Bu-sơ tại đảo Man-ta`,`Liên Xô và Mỹ kí Hiệp ước cắt giảm vũ khí tiến công chiến lược START I`,`Bức tường Béc-lin bị phá bỏ, mở đường thống nhất nước Đức`], a:0, e:`Định ước Hen-xin-ki (8/1975) khẳng định những nguyên tắc trong quan hệ giữa các quốc gia, tạo cơ chế giải quyết hòa bình ở châu Âu.` },
+      { id:`mc012`, t:1, q:`Tháng 12/1989, tại đảo Man-ta (Địa Trung Hải), lãnh đạo Liên Xô và Mỹ đã chính thức tuyên bố`, o:[`chấm dứt cuộc Chiến tranh lạnh kéo dài hơn bốn thập kỉ`,`thành lập liên minh quân sự chung để bảo vệ hòa bình châu Âu`,`giải thể ngay lập tức tổ chức Hiệp ước Bắc Đại Tây Dương (NATO)`,`áp dụng đồng tiền chung cho tất cả các quốc gia công nghiệp phát triển`], a:0, e:`Tại cuộc gặp cấp cao tháng 12/1989 ở Man-ta, M. Goóc-ba-chốp và G. Bu-sơ đã tuyên bố chấm dứt Chiến tranh lạnh.` },
+      { id:`mc013`, t:1, q:`Sự kiện nào năm 1991 đánh dấu sự sụp đổ hoàn toàn của Trật tự thế giới hai cực I-an-ta?`, o:[`Sự tan rã của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (12/1991)`,`Quân đội Mỹ rút hoàn toàn khỏi căn cứ quân sự tại Phi-líp-pin`,`Tổ chức Thương mại Thế giới (WTO) chính thức đi vào hoạt động`,`Liên minh châu Âu (EU) kí kết Hiệp ước Ma-xtrích thống nhất thị trường`], a:0, e:`Tháng 12/1991, Liên Xô tan rã khiến một cực trong Trật tự hai cực I-an-ta không còn tồn tại, đánh dấu sự sụp đổ của trật tự này.` },
+      { id:`mc014`, t:1, q:`Sau sự sụp đổ của Trật tự hai cực I-an-ta, xu thế chủ đạo trong quan hệ giữa các cường quốc là`, o:[`đối thoại, thỏa hiệp, tránh xung đột trực tiếp`,`giải quyết mọi vấn đề quốc tế bằng vũ lực tập thể`,`tập trung mọi nguồn lực để chạy đua vũ trang hạt nhân`,`hợp tác hoàn toàn, không cạnh tranh, không mâu thuẫn`], a:0, e:`Sau Chiến tranh lạnh, các nước lớn điều chỉnh quan hệ theo hướng đối thoại, thỏa hiệp, tránh xung đột trực tiếp để tập trung phát triển kinh tế.` },
+      { id:`mc015`, t:1, q:`Xu thế "đa cực" trong trật tự thế giới mới sau Chiến tranh lạnh phản ánh đặc điểm nào sau đây?`, o:[`Sự gia tăng vai trò và tầm ảnh hưởng của nhiều trung tâm quyền lực như Mỹ, Trung Quốc, EU, Nhật Bản, Nga, Ấn Độ`,`Sự quay trở lại vị trí độc tôn của các đế quốc thực dân châu Âu như trước Chiến tranh thế giới thứ nhất`,`Sự xóa bỏ hoàn toàn chủ quyền quốc gia để thành lập một chính phủ thế giới thống nhất`,`Mỹ nắm giữ toàn bộ quyền lực kinh tế, quân sự mà không chịu sự cạnh tranh nào`], a:0, e:`Xu thế đa cực thể hiện ở việc nhiều quốc gia, trung tâm kinh tế – chính trị lớn vươn lên, làm suy giảm vị thế áp đảo tuyệt đối của một siêu cường duy nhất.` },
+      { id:`mc016`, t:1, q:`Trong bối cảnh thế giới sau Chiến tranh lạnh, các quốc gia đặt trọng tâm chiến lược phát triển vào lĩnh vực nào?`, o:[`Phát triển kinh tế, coi kinh tế là nền tảng tạo nên sức mạnh tổng hợp quốc gia`,`Mở rộng các khối liên minh quân sự để răn đe đối phương`,`Đóng cửa thị trường nội địa nhằm hạn chế tác động của toàn cầu hóa`,`Tăng cường chạy đua vũ trang thông thường ở các vùng biển quốc tế`], a:0, e:`Hầu hết các quốc gia đều lấy phát triển kinh tế làm trọng tâm để xây dựng sức mạnh thực sự của đất nước trong thế kỉ XXI.` },
+      { id:`mc017`, t:1, q:`Nhân tố nào sau đây thúc đẩy mạnh mẽ xu thế toàn cầu hóa từ sau Chiến tranh lạnh?`, o:[`Sự phát triển nhanh chóng của cuộc cách mạng khoa học – công nghệ`,`Sự mở rộng ảnh hưởng của Hội đồng Tương trợ Kinh tế (SEV)`,`Cuộc khủng hoảng dầu mỏ tại khu vực Trung Đông năm 1973`,`Sự phục hồi của chế độ thực dân cũ ở châu Phi và Mỹ La-tinh`], a:0, e:`Cách mạng khoa học – công nghệ hiện đại đã thúc đẩy lực lượng sản xuất phát triển, tạo nền tảng cho toàn cầu hóa kinh tế.` },
+      { id:`mc018`, t:1, q:`Điểm khác biệt cơ bản giữa Trật tự hai cực I-an-ta và Trật tự thế giới sau Chiến tranh lạnh là`, o:[`sự chuyển dịch từ đối đầu ý thức hệ hai phe sang xu thế đa cực, hợp tác và cạnh tranh đa dạng`,`sự thay đổi cơ chế hoạt động của tổ chức Liên hợp quốc sang giải thể Hội đồng Bảo an`,`sự chấm dứt hoàn toàn các cuộc xung đột sắc tộc, tôn giáo trên phạm vi toàn cầu`,`sự thống trị tuyệt đối của các nước đang phát triển đối với nền tài chính thế giới`], a:0, e:`Trật tự I-an-ta dựa trên đối đầu hai phe XHCN – TBCN, còn trật tự sau Chiến tranh lạnh vận động theo hướng đa cực nhiều trung tâm.` },
+      { id:`mc019`, t:1, q:`Vai trò nổi bật của Liên hợp quốc trong lĩnh vực nhân đạo và phát triển con người được thể hiện qua hoạt động nào?`, o:[`Thông qua Chương trình nghị sự 2030 vì sự phát triển bền vững với 17 mục tiêu`,`Tổ chức các liên minh thuế quan riêng cho các nước Tây Âu`,`Thực thi chính sách bảo hộ thương mại đối với hàng hóa châu Á`,`Điều hành trực tiếp ngân sách quốc phòng của tất cả các quốc gia thành viên`], a:0, e:`Liên hợp quốc thông qua Chương trình nghị sự 2030 vì sự phát triển bền vững (2015) nhằm xóa đói giảm nghèo, bảo vệ môi trường và nâng cao đời sống.` },
+      { id:`mc020`, t:1, q:`Trong thời kì Chiến tranh lạnh, cuộc chiến tranh cục bộ nào sau đây phản ánh rõ nét sự đối đầu gián tiếp giữa hai cực Xô – Mỹ?`, o:[`Chiến tranh Triều Tiên (1950–1953) và chiến tranh xâm lược Việt Nam của Mỹ (1954–1975)`,`Chiến tranh Nga – Nhật (1904–1905) ở vùng Viễn Đông`,`Cuộc xung đột biên giới giữa các nước Nam Mỹ cuối thế kỉ XIX`,`Chiến tranh giành độc lập của 13 bang thuộc địa Bắc Mỹ`], a:0, e:`Chiến tranh Triều Tiên và chiến tranh xâm lược Việt Nam là những điểm nóng cục bộ chịu sự chi phối trực tiếp của mâu thuẫn hai cực Xô – Mỹ.` },
+
+      // --- CHỦ ĐỀ 2 (Bài 4, 5) ---
+      { id:`mc021`, t:2, q:`Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập vào ngày 8/8/1967 tại Băng Cốc (Thái Lan) với sự tham gia sáng lập của 5 nước nào?`, o:[`In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po, Thái Lan`,`Việt Nam, Lào, Cam-pu-chia, Thái Lan, In-đô-nê-xi-a`,`Thái Lan, Mi-an-ma, Bru-nây, Xin-ga-po, Ma-lai-xi-a`,`In-đô-nê-xi-a, Phi-líp-pin, Bru-nây, Việt Nam, Thái Lan`], a:0, e:`Ngày 8/8/1967, Bộ trưởng Ngoại giao 5 nước In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan kí Tuyên bố Băng Cốc, thành lập ASEAN.` },
+      { id:`mc022`, t:2, q:`Mục đích thành lập ban đầu của ASEAN được nêu trong Tuyên bố Băng Cốc (1967) là`, o:[`thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hóa, giữ gìn hòa bình ổn định khu vực`,`xây dựng một liên minh quân sự phòng thủ chung để đối đầu với các nước Đông Dương`,`thành lập một nhà nước liên bang thống nhất có chung hiến pháp và tiền tệ`,`can thiệp vào các vấn đề đối nội nhằm thay đổi thể chế chính trị ở châu Á`], a:0, e:`Tuyên bố Băng Cốc (1967) nhấn mạnh mục tiêu hợp tác phát triển kinh tế, xã hội, văn hóa và thúc đẩy hòa bình, ổn định khu vực.` },
+      { id:`mc023`, t:2, q:`Văn kiện nào năm 1976 đánh dấu bước ngoặt mở ra giai đoạn phát triển mới, xác định nguyên tắc hoạt động của ASEAN?`, o:[`Hiệp ước Thân thiện và Hợp tác ở Đông Nam Á (Hiệp ước Ba-li)`,`Hiến chương ASEAN tại Hội nghị cấp cao Xin-ga-po`,`Tuyên bố về khu vực hòa bình, tự do và trung lập (ZOPFAN)`,`Tuyên bố Cua-la Lăm-pơ về thành lập Cộng đồng ASEAN`], a:0, e:`Tháng 2/1976, các nước ASEAN kí Hiệp ước Ba-li, xác lập những nguyên tắc cơ bản trong quan hệ giữa các nước thành viên.` },
+      { id:`mc024`, t:2, q:`Nguyên tắc nào sau đây được quy định trong Hiệp ước Ba-li (1976) trở thành nền tảng cho "phương thức ASEAN"?`, o:[`Không can thiệp vào công việc nội bộ của nhau và giải quyết tranh chấp bằng biện pháp hòa bình`,`Sử dụng đa số phiếu tuyệt đối để buộc nước thiểu số phải thi hành nghị quyết`,`Thành lập lực lượng quân sự thường trực để bảo vệ biên giới từng nước`,`Ưu tiên hợp tác quân sự song phương với các cường quốc ngoài khu vực`], a:0, e:`Hiệp ước Ba-li đề cao tôn trọng chủ quyền, không can thiệp công việc nội bộ và giải quyết bất đồng bằng phương pháp hòa bình.` },
+      { id:`mc025`, t:2, q:`Việt Nam chính thức gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN) vào thời gian nào và là thành viên thứ mấy?`, o:[`Ngày 28/7/1995 — thành viên thứ 7`,`Ngày 8/1/1984 — thành viên thứ 6`,`Ngày 23/7/1997 — thành viên thứ 8`,`Ngày 30/4/1999 — thành viên thứ 10`], a:0, e:`Ngày 28/7/1995, Việt Nam trở thành thành viên thứ 7 của ASEAN, mở đầu cho quá trình mở rộng ASEAN ra toàn Đông Nam Á.` },
+      { id:`mc026`, t:2, q:`Sự kiện nào năm 1999 đánh dấu ASEAN hoàn thành mục tiêu mở rộng thành "ASEAN 10" (bao gồm tất cả 10 nước Đông Nam Á thời điểm đó)?`, o:[`Cam-pu-chia chính thức gia nhập ASEAN (30/4/1999)`,`Lào và Mi-an-ma đồng thời gia nhập ASEAN (7/1997)`,`Bru-nây gia nhập ASEAN sau khi giành độc lập (1/1984)`,`Đông Ti-mo được kết nạp làm thành viên quan sát viên`], a:0, e:`Năm 1999, Cam-pu-chia gia nhập ASEAN, hoàn tất mục tiêu quy tụ cả 10 quốc gia Đông Nam Á dưới mái nhà chung ASEAN.` },
+      { id:`mc027`, t:2, q:`Ý tưởng xây dựng Cộng đồng ASEAN được các nhà lãnh đạo đề ra lần đầu tiên trong văn kiện nào?`, o:[`Tầm nhìn ASEAN 2020 (năm 1997)`,`Tuyên bố Băng Cốc (năm 1967)`,`Hiệp ước Ba-li (năm 1976)`,`Tuyên bố Cua-la Lăm-pơ (năm 2015)`], a:0, e:`Tại Hội nghị cấp cao không chính thức năm 1997 ở Ma-lai-xi-a, ASEAN thông qua Tầm nhìn ASEAN 2020, phác thảo ý tưởng Cộng đồng ASEAN.` },
+      { id:`mc028`, t:2, q:`Cộng đồng ASEAN chính thức được thành lập vào ngày 31/12/2015 dựa trên ba trụ cột nào sau đây?`, o:[`Chính trị – An ninh (APSC), Kinh tế (AEC), Văn hóa – Xã hội (ASCC)`,`Quân sự – Quốc phòng, Thương mại – Thuế quan, Khoa học – Công nghệ`,`Ngoại giao – An ninh, Nông nghiệp – Công nghiệp, Giáo dục – Y tế`,`An ninh – Biên giới, Tiền tệ chung, Du lịch – Thể thao`], a:0, e:`Cộng đồng ASEAN gồm 3 trụ cột gắn kết chặt chẽ: Cộng đồng Chính trị – An ninh, Cộng đồng Kinh tế và Cộng đồng Văn hóa – Xã hội.` },
+      { id:`mc029`, t:2, q:`Văn kiện nào năm 2007 đã tạo cơ sở pháp lí và khung thể chế cho sự hình thành Cộng đồng ASEAN?`, o:[`Hiến chương ASEAN`,`Hiệp ước Khu vực Đông Nam Á không có vũ khí hạt nhân (SEANWFZ)`,`Tuyên bố về ứng xử của các bên ở Biển Đông (DOC)`,`Hiệp định Đối tác Kinh tế Toàn diện Khu vực (RCEP)`], a:0, e:`Tháng 11/2007, các nước thành viên kí Hiến chương ASEAN, tạo nền tảng pháp lí cho tiến trình liên kết khu vực.` },
+      { id:`mc030`, t:2, q:`Mục tiêu xây dựng Cộng đồng ASEAN là`, o:[`xây dựng một cộng đồng hướng tới người dân, gắn kết về chính trị, liên kết về kinh tế và có trách nhiệm về xã hội`,`biến Đông Nam Á thành một quốc gia thống nhất sử dụng chung một ngôn ngữ hành chính`,`xóa bỏ hoàn toàn ranh giới lãnh thổ và luật pháp riêng của các quốc gia thành viên`,`tập trung phát triển công nghiệp nặng để cạnh tranh trực tiếp với Liên minh châu Âu`], a:0, e:`Cộng đồng ASEAN hướng tới hòa bình, ổn định, thịnh vượng chung, lấy người dân làm trung tâm trên cả ba trụ cột hợp tác.` },
+      { id:`mc031`, t:2, q:`Thách thức lớn từ bên ngoài đối với Cộng đồng ASEAN trong giai đoạn hiện nay là`, o:[`sự cạnh tranh chiến lược gay gắt giữa các nước lớn tại khu vực châu Á – Thái Bình Dương`,`sự thiếu hụt hoàn toàn nguồn tài nguyên thiên nhiên và lao động trẻ`,`việc chưa có bất kì cơ chế hợp tác kinh tế nào với các đối tác ngoài khu vực`,`sự đối đầu quân sự trực tiếp giữa hai khối nước Đông Dương và hải đảo`], a:0, e:`Cạnh tranh chiến lược Mỹ – Trung và các biến động địa chính trị đặt ra yêu cầu ASEAN phải giữ vững đoàn kết và vai trò trung tâm.` },
+      { id:`mc032`, t:2, q:`Trụ cột Cộng đồng Kinh tế ASEAN (AEC) hướng tới mục tiêu chủ yếu nào sau đây?`, o:[`Xây dựng một thị trường và cơ sở sản xuất chung thống nhất, lưu chuyển tự do hàng hóa, dịch vụ, đầu tư và lao động có tay nghề`,`Thay thế toàn bộ các đồng tiền quốc gia bằng một đồng tiền chung duy nhất như khu vực Eurozone`,`Áp dụng mức thuế thu nhập cá nhân đồng nhất cho tất cả công dân trong khu vực`,`Độc quyền kiểm soát các tuyến hàng hải quốc tế đi qua eo biển Ma-lắc-ca`], a:0, e:`AEC nhằm tạo lập thị trường chung và cơ sở sản xuất thống nhất, nâng cao sức cạnh tranh kinh tế của khu vực Đông Nam Á.` },
+      { id:`mc033`, t:2, q:`Việc Việt Nam gia nhập ASEAN năm 1995 đã mang lại ý nghĩa lịch sử nào sau đây đối với khu vực?`, o:[`Góp phần đẩy nhanh tiến trình liên kết toàn khu vực, xóa bỏ tình trạng đối đầu trước đây ở Đông Nam Á`,`Chấm dứt ngay lập tức mọi tranh chấp chủ quyền trên biển giữa các quốc gia châu Á`,`Biến ASEAN thành tổ chức kinh tế có quy mô GDP lớn nhất thế giới ngay trong thập niên 1990`,`Buộc các cường quốc bên ngoài phải rút toàn bộ đại sứ quán khỏi khu vực`], a:0, e:`Việt Nam gia nhập ASEAN năm 1995 đã mở đường cho Lào, Mi-an-ma, Cam-pu-chia gia nhập, kết thúc chia rẽ khu vực thời Chiến tranh lạnh.` },
+      { id:`mc034`, t:2, q:`Ý nghĩa của Hiến chương ASEAN (2007) đối với sự phát triển của tổ chức là`, o:[`biến ASEAN thành một tổ chức hợp tác khu vực có tư cách pháp nhân và thể chế chặt chẽ hơn`,`hợp nhất lực lượng vũ trang của 10 nước thành một bộ chỉ huy quân sự thống nhất`,`cho phép ASEAN đứng ra thay mặt các nước thành viên kí mọi hiệp ước quốc phòng`,`bãi bỏ nguyên tắc đồng thuận để chuyển sang chế độ biểu quyết theo tỷ lệ dân số`], a:0, e:`Hiến chương ASEAN trao tư cách pháp nhân cho ASEAN và củng cố bộ máy tổ chức để hiện thực hóa Cộng đồng ASEAN.` },
+
+      // --- CHỦ ĐỀ 3 (Bài 6, 7, 8, 9) ---
+      { id:`mc035`, t:3, q:`Thời cơ "ngàn năm có một" để nhân dân Việt Nam tiến hành Tổng khởi nghĩa tháng Tám năm 1945 xuất hiện khi`, o:[`phát xít Nhật đầu hàng Đồng minh không điều kiện (15/8/1945) và quân Đồng minh chưa kịp vào Đông Dương`,`quân đội Pháp tái chiếm hoàn toàn các đô thị lớn ở Bắc Bộ và Nam Bộ`,`Hội nghị Pốt-xđam quyết định trao trả độc lập ngay lập tức cho các nước Đông Nam Á`,`Chiến tranh thế giới thứ hai vừa bùng nổ ở châu Âu vào tháng 9/1939`], a:0, e:`Khoảng thời gian từ khi Nhật đầu hàng (15/8/1945) đến trước khi quân Đồng minh vào Đông Dương là thời cơ thuận lợi nhất cho Tổng khởi nghĩa.` },
+      { id:`mc036`, t:3, q:`Hội nghị toàn quốc của Đảng (14–15/8/1945) họp tại Tân Trào (Tuyên Quang) đã thông qua quyết định trọng đại nào?`, o:[`Phát động Tổng khởi nghĩa trong cả nước để giành chính quyền trước khi quân Đồng minh vào`,`Thành lập chính phủ liên hiệp với quân đội Tưởng Giới Thạch ở miền Bắc`,`Chuyển lực lượng vũ trang vào chiến khu Việt Bắc để tiến hành kháng chiến lâu dài`,`Kí kết Hiệp định Sơ bộ với đại diện Chính phủ Pháp tại Hà Nội`], a:0, e:`Hội nghị toàn quốc của Đảng ở Tân Trào (14–15/8/1945) quyết định phát động toàn dân Tổng khởi nghĩa giành chính quyền.` },
+      { id:`mc037`, t:3, q:`Bốn tỉnh giành được chính quyền ở tỉnh lị sớm nhất trong Cách mạng tháng Tám năm 1945 (ngày 18/8) là`, o:[`Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam`,`Hà Nội, Huế, Sài Gòn, Thái Nguyên`,`Cao Bằng, Lạng Sơn, Bắc Kạn, Tuyên Quang`,`Nam Định, Thái Bình, Thanh Hóa, Nghệ An`], a:0, e:`Ngày 18/8/1945, nhân dân bốn tỉnh Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam giành chính quyền ở tỉnh lị sớm nhất cả nước.` },
+      { id:`mc038`, t:3, q:`Trong Cách mạng tháng Tám năm 1945, thắng lợi ở các đô thị lớn diễn ra theo thứ tự thời gian nào sau đây?`, o:[`Hà Nội (19/8) → Huế (23/8) → Sài Gòn (25/8)`,`Huế (19/8) → Hà Nội (23/8) → Sài Gòn (25/8)`,`Sài Gòn (19/8) → Huế (23/8) → Hà Nội (25/8)`,`Hà Nội (18/8) → Sài Gòn (23/8) → Huế (28/8)`], a:0, e:`Thắng lợi tại Hà Nội (19/8), Huế (23/8) và Sài Gòn (25/8) đã quyết định thắng lợi của Tổng khởi nghĩa trên cả nước.` },
+      { id:`mc039`, t:3, q:`Một trong những bài học kinh nghiệm rút ra từ thắng lợi của Cách mạng tháng Tám năm 1945 đối với cách mạng Việt Nam hiện nay là`, o:[`xây dựng và phát huy sức mạnh khối đại đoàn kết dân tộc`,`coi trọng thời cơ và xem thời cơ là nhân tố duy nhất quyết định thắng lợi`,`tăng cường liên minh chiến đấu quân sự trực tiếp giữa ba nước Đông Dương`,`đẩy mạnh sự nghiệp kháng chiến trường kì và xây dựng căn cứ địa rừng núi`], a:0, e:`Bài học về xây dựng, phát huy sức mạnh khối đại đoàn kết toàn dân tộc vẫn giữ nguyên giá trị trong xây dựng và bảo vệ Tổ quốc hiện nay.` },
+      { id:`mc040`, t:3, q:`Sự kiện ngày 2/9/1945 tại Quảng trường Ba Đình (Hà Nội) có ý nghĩa lịch sử trọng đại như thế nào?`, o:[`Khai sinh nước Việt Nam Dân chủ Cộng hòa, mở ra kỉ nguyên độc lập, tự do của dân tộc`,`Đánh dấu kết thúc thắng lợi cuộc kháng chiến chống thực dân Pháp xâm lược`,`Hoàn thành sự nghiệp thống nhất đất nước về mặt nhà nước sau nhiều năm chia cắt`,`Chấm dứt hoàn toàn sự can thiệp của các nước đế quốc ở khu vực Đông Nam Á`], a:0, e:`Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ngày 2/9/1945, khai sinh nước Việt Nam Dân chủ Cộng hòa.` },
+      { id:`mc041`, t:3, q:`Đường lối kháng chiến chống thực dân Pháp (1945–1954) của Đảng và Chính phủ Việt Nam Dân chủ Cộng hòa được xác định là`, o:[`toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ quốc tế`,`đánh nhanh, thắng nhanh dựa vào ưu thế trang bị kĩ thuật hiện đại`,`chủ yếu tiến công ở các đô thị lớn để buộc Pháp đầu hàng ngay trong năm 1947`,`dựa hoàn toàn vào viện trợ quân sự từ bên ngoài để giải quyết chiến tranh`], a:0, e:`Đường lối kháng chiến toàn dân, toàn diện, trường kì, tự lực cánh sinh giúp phát huy tối đa sức mạnh của cả dân tộc trong thế lấy nhỏ thắng lớn.` },
+      { id:`mc042`, t:3, q:`Ở Việt Nam, trong kháng chiến chống Pháp (1945–1954), thắng lợi nào sau đây đánh dấu bước phát triển mới của cuộc kháng chiến?`, o:[`Chiến thắng Biên giới thu – đông năm 1950`,`Chiến thắng Việt Bắc thu – đông năm 1947`,`Cuộc chiến đấu ở các đô thị phía bắc vĩ tuyến 16 (1946–1947)`,`Chiến thắng Điện Biên Phủ năm 1954`], a:0, e:`Chiến thắng Biên giới thu – đông 1950 giúp quân dân ta giành thế chủ động trên chiến trường chính Bắc Bộ, mở đường nối với hậu phương quốc tế.` },
+      { id:`mc043`, t:3, q:`Chiến thắng Việt Bắc thu – đông năm 1947 đã làm phá sản hoàn toàn kế hoạch nào của thực dân Pháp?`, o:[`Âm mưu "đánh nhanh, thắng nhanh" nhằm tiêu diệt cơ quan đầu não kháng chiến`,`Kế hoạch Rơ-ve thiết lập hành lang Đông – Tây khóa chặt biên giới Việt – Trung`,`Kế hoạch Đờ Lát đơ Tát-xi-nhi xây dựng vành đai trắng quanh đồng bằng Bắc Bộ`,`Kế hoạch Na-va tập trung binh lực cơ động để giành thắng lợi quân sự quyết định`], a:0, e:`Chiến thắng Việt Bắc 1947 bảo vệ an toàn căn cứ địa đầu não và buộc Pháp chuyển từ "đánh nhanh, thắng nhanh" sang "đánh lâu dài".` },
+      { id:`mc044`, t:3, q:`Đại hội đại biểu toàn quốc lần thứ II của Đảng (2/1951) quyết định đưa Đảng ra hoạt động công khai với tên gọi mới là`, o:[`Đảng Lao động Việt Nam`,`Đảng Cộng sản Đông Dương`,`Đảng Dân chủ Việt Nam`,`Mặt trận Liên hiệp quốc dân Việt Nam`], a:0, e:`Tháng 2/1951, Đại hội II quyết định thành lập Đảng Lao động Việt Nam ở Việt Nam để lãnh đạo kháng chiến đến thắng lợi.` },
+      { id:`mc045`, t:3, q:`Thắng lợi quân sự nào năm 1954 đã đập tan hoàn toàn Kế hoạch Na-va và buộc Pháp phải kí Hiệp định Giơ-ne-vơ?`, o:[`Chiến thắng Điện Biên Phủ (7/5/1954)`,`Chiến dịch Hòa Bình đông – xuân 1951–1952`,`Chiến dịch Tây Bắc thu – đông 1952`,`Chiến dịch Trung Lào và Thượng Lào (1953)`], a:0, e:`Chiến thắng Điện Biên Phủ (7/5/1954) "lừng lẫy năm châu, chấn động địa cầu" trực tiếp quyết định thắng lợi tại Hội nghị Giơ-ne-vơ.` },
+      { id:`mc046`, t:3, q:`Nội dung nào sau đây phản ánh đúng thực chất của phong trào "Đồng khởi" (1959–1960) ở miền Nam Việt Nam?`, o:[`Bước nhảy vọt chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công`,`Cuộc tổng tiến công quân sự quy mô lớn đánh thẳng vào cơ quan đầu não tại Sài Gòn`,`Cuộc đấu tranh nghị trường nhằm đòi thi hành tổng tuyển cử thống nhất hai miền`,`Hoạt động chi viện bằng đường biển qua các tàu không số từ hậu phương miền Bắc`], a:0, e:`Phong trào Đồng khởi (1959–1960) đã làm lung lay tận gốc chính quyền Ngô Đình Diệm, đưa cách mạng miền Nam chuyển sang thế tiến công.` },
+      { id:`mc047`, t:3, q:`Chiến thắng Ấp Bắc (1/1963) của quân dân miền Nam có ý nghĩa mở đầu cho việc đánh bại chiến thuật nào của Mỹ – chính quyền Sài Gòn?`, o:[`"Trực thăng vận" và "thiết xa vận" trong chiến lược "Chiến tranh đặc biệt"`,`"Tìm diệt" và "bình định" trong chiến lược "Chiến tranh cục bộ"`,`"Tạm chiếm" và "dồn dân lập ấp" ở vùng đồng bằng Bắc Bộ`,`Chiến tranh phá hoại bằng không quân và hải quân ra miền Bắc`], a:0, e:`Chiến thắng Ấp Bắc (Mỹ Tho, 1/1963) chứng minh quân dân miền Nam hoàn toàn có khả năng đánh bại chiến thuật "trực thăng vận", "thiết xa vận".` },
+      { id:`mc048`, t:3, q:`Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân năm 1968 đã tạo ra bước ngoặt lịch sử nào cho cuộc kháng chiến chống Mỹ?`, o:[`Làm lung lay ý chí xâm lược của Mỹ, buộc Mỹ phải chấp nhận đàm phán tại Pa-ri`,`Giải phóng hoàn toàn các tỉnh đồng bằng sông Cửu Long và vùng Tây Nguyên`,`Buộc quân viễn chinh Mỹ phải rút hết về nước ngay trong năm 1968`,`Chấm dứt hoàn toàn sự tồn tại của chính quyền Việt Nam Cộng hòa`], a:0, e:`Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968 giáng đòn bất ngờ, buộc Mỹ chấm dứt ném bom miền Bắc và ngồi vào bàn đàm phán Pa-ri.` },
+      { id:`mc049`, t:3, q:`Thắng lợi của quân dân miền Bắc trong 12 ngày đêm cuối năm 1972 ("Điện Biên Phủ trên không") có tác động quyết định nào?`, o:[`Buộc Mỹ phải kí Hiệp định Pa-ri (27/1/1973) chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam`,`Mở đầu cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975 ở Tây Nguyên`,`Đánh bại hoàn toàn chiến lược "Chiến tranh đặc biệt" của chính quyền Kê-nơ-đi`,`Ngăn chặn ngay từ đầu kế hoạch đưa quân viễn chinh Mỹ vào miền Nam`], a:0, e:`Đánh bại cuộc tập kích chiến lược đường không bằng B-52 của Mỹ tháng 12/1972 là đòn quyết định buộc Mỹ kí Hiệp định Pa-ri.` },
+      { id:`mc050`, t:3, q:`Trong cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975, chiến dịch nào mở màn, tạo bước ngoặt chuyển sang tổng tiến công chiến lược trên toàn miền Nam?`, o:[`Chiến dịch Tây Nguyên (4/3 – 24/3/1975)`,`Chiến dịch Huế – Đà Nẵng (21/3 – 29/3/1975)`,`Chiến dịch Hồ Chí Minh (26/4 – 30/4/1975)`,`Chiến dịch Đường 14 – Phước Long (12/1974 – 1/1975)`], a:0, e:`Chiến dịch Tây Nguyên (mở màn bằng trận đánh Buôn Ma Thuột) đã phá vỡ thế phòng ngự chiến lược của địch, mở ra thời cơ tổng tiến công.` },
+      { id:`mc051`, t:3, q:`Thắng lợi của Chiến dịch Hồ Chí Minh lịch sử (30/4/1975) đã`, o:[`hoàn thành sự nghiệp giải phóng hoàn toàn miền Nam, mở ra kỉ nguyên đất nước độc lập, thống nhất, đi lên CNXH`,`chấm dứt hoàn toàn các cuộc chiến tranh bảo vệ biên giới của nhân dân Việt Nam trong thế kỉ XX`,`đưa Việt Nam gia nhập ngay tổ chức Liên hợp quốc và Hiệp hội các quốc gia Đông Nam Á`,`hoàn thành công cuộc công nghiệp hóa, hiện đại hóa trên phạm vi cả nước`], a:0, e:`Chiến dịch Hồ Chí Minh toàn thắng ngày 30/4/1975 kết thúc 21 năm kháng chiến chống Mỹ, giải phóng miền Nam, thống nhất đất nước.` },
+      { id:`mc052`, t:3, q:`Cuộc chiến đấu bảo vệ biên giới Tây Nam (1975–1979) của quân dân Việt Nam nhằm chống lại sự xâm lược của thế lực nào?`, o:[`Tập đoàn Khơ-me Đỏ do Pôn Pốt cầm đầu`,`Quân đội thực dân Pháp tái chiếm Nam Bộ`,`Lực lượng quân phiệt Nhật Bản còn sót lại sau 1945`,`Quân đội chính quyền Sài Gòn vượt tuyến`], a:0, e:`Từ sau 4/1975, tập đoàn Pôn Pốt gây nhiều cuộc tấn công xâm phạm lãnh thổ Việt Nam ở biên giới Tây Nam, buộc Việt Nam phải tự vệ và giúp nhân dân Cam-pu-chia thoát nạn diệt chủng.` },
+      { id:`mc053`, t:3, q:`Ngày 17/2/1979 gắn liền với sự kiện lịch sử nào trong công cuộc bảo vệ Tổ quốc của nhân dân Việt Nam?`, o:[`Quân dân các tỉnh biên giới phía Bắc anh dũng chiến đấu bảo vệ chủ quyền lãnh thổ trước cuộc tiến công của quân Trung Quốc`,`Quân tình nguyện Việt Nam cùng lực lượng cách mạng Cam-pu-chia giải phóng Phnôm Pênh`,`Hải quân nhân dân Việt Nam anh dũng chiến đấu bảo vệ bãi đá Gạc Ma ở quần đảo Trường Sa`,`Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam thông qua Hiến pháp năm 1980`], a:0, e:`Ngày 17/2/1979, cuộc chiến đấu bảo vệ biên giới phía Bắc nổ ra khi quân đội Trung Quốc tiến công dọc 6 tỉnh biên giới phía Bắc Việt Nam.` },
+      { id:`mc054`, t:3, q:`Sự kiện ngày 14/3/1988 tại đảo đá Gạc Ma (thuộc quần đảo Trường Sa) nhắc nhở thế hệ hôm nay về truyền thống nào?`, o:[`Ý chí kiên cường, bất khuất hi sinh bảo vệ chủ quyền biển, đảo thiêng liêng của Tổ quốc`,`Chiến thắng vang dội trên mặt trận ngoại giao tại Hội nghị Giơ-ne-vơ`,`Phong trào thi đua sản xuất nông nghiệp ở các hợp tác xã miền Bắc`,`Quá trình đàm phán phân định biên giới trên đất liền với các nước láng giềng`], a:0, e:`64 chiến sĩ Hải quân nhân dân Việt Nam đã anh dũng hi sinh bảo vệ cờ Tổ quốc tại Gạc Ma (14/3/1988), khẳng định quyết tâm giữ vững chủ quyền biển đảo.` },
+      { id:`mc055`, t:3, q:`Để giải quyết các tranh chấp chủ quyền trên Biển Đông hiện nay, chủ trương nhất quán của Đảng và Nhà nước Việt Nam là`, o:[`kiên quyết, kiên trì bảo vệ chủ quyền bằng biện pháp hòa bình, trên cơ sở luật pháp quốc tế (UNCLOS 1982)`,`từ bỏ mọi hoạt động khai thác kinh tế biển để tránh xung đột với các nước lớn`,`chấp nhận nhượng bộ chủ quyền tại một số quần đảo để đổi lấy đầu tư nước ngoài`,`sử dụng biện pháp quân sự phủ đầu đối với mọi tàu nước ngoài đi qua vùng biển quốc tế`], a:0, e:`Việt Nam kiên trì đấu tranh bảo vệ chủ quyền bằng các biện pháp hòa bình, tuân thủ Hiến chương LHQ và Công ước Luật Biển năm 1982 (UNCLOS).` },
+      { id:`mc056`, t:3, q:`Bài học xuyên suốt hàng đầu từ thắng lợi của các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay là`, o:[`nắm vững ngọn cờ độc lập dân tộc và chủ nghĩa xã hội, phát huy sức mạnh đại đoàn kết toàn dân`,`luôn ưu tiên sử dụng vũ lực quân sự trước khi tiến hành đàm phán ngoại giao`,`chỉ tập trung xây dựng lực lượng vũ trang chính quy mà không cần hậu phương kinh tế`,`phụ thuộc hoàn toàn vào viện trợ kĩ thuật của các nước công nghiệp phương Tây`], a:0, e:`Kết hợp độc lập dân tộc với CNXH và phát huy khối đại đoàn kết toàn dân tộc là bài học nền tảng quyết định mọi thắng lợi.` },
+      { id:`mc057`, t:3, q:`Hậu phương miền Bắc XHCN trong cuộc kháng chiến chống Mỹ (1954–1975) giữ vai trò quyết định như thế nào?`, o:[`Quyết định nhất đối với sự nghiệp chống Mỹ cứu nước, chi viện sức người, sức của cho tiền tuyến miền Nam`,`Quyết định trực tiếp tại chỗ mọi thắng lợi quân sự trên chiến trường đồng bằng sông Cửu Long`,`Chỉ đảm nhận nhiệm vụ đối ngoại mà không tham gia sản xuất công, nông nghiệp`,`Là khu vực trung lập không chịu tác động của chiến tranh phá hoại`], a:0, e:`Miền Bắc là hậu phương lớn, giữ vai trò quyết định nhất; tiền tuyến miền Nam giữ vai trò quyết định trực tiếp.` },
+      { id:`mc058`, t:3, q:`Sau khi giải phóng miền Nam (1975), nhiệm vụ cấp bách đầu tiên về mặt nhà nước mà Đảng và nhân dân ta thực hiện là gì?`, o:[`Hoàn thành thống nhất đất nước về mặt nhà nước qua cuộc Tổng tuyển cử bầu Quốc hội chung (4/1976)`,`Thực hiện ngay cơ chế thị trường tự do và cổ phần hóa doanh nghiệp nhà nước`,`Kí hiệp định gia nhập Khu vực Mậu dịch Tự do ASEAN (AFTA)`,`Xóa bỏ hoàn toàn cơ chế kế hoạch hóa tập trung ngay trong năm 1975`], a:0, e:`Tháng 4/1976, cuộc Tổng tuyển cử bầu Quốc hội khóa VI chung cả nước đã diễn ra thắng lợi, thống nhất đất nước về mặt nhà nước.` },
+      { id:`mc059`, t:3, q:`Chiến dịch nào năm 1953 đánh dấu sự phối hợp chiến đấu giữa quân dân Việt Nam và quân dân Pa-thét Lào trong đông – xuân 1953–1954?`, o:[`Chiến dịch Thượng Lào và Trung Lào`,`Chiến dịch Biên giới thu – đông`,`Chiến dịch Tây Bắc tại Sơn La`,`Chiến dịch Đường 9 – Khe Sanh`], a:0, e:`Trong Đông – Xuân 1953–1954, quân tình nguyện Việt Nam phối hợp cùng quân dân Lào mở các cuộc tiến công ở Trung Lào, Thượng Lào làm phân tán binh lực của Na-va.` },
+      { id:`mc060`, t:3, q:`Yếu tố nào sau đây chứng minh tính chất "toàn dân" trong kháng chiến chống thực dân Pháp (1945–1954)?`, o:[`Mọi tầng lớp nhân dân từ nông dân, công nhân, trí thức đến đồng bào dân tộc đều tham gia kháng chiến tùy theo sức mình`,`Chỉ có lực lượng bộ đội chủ lực mới được trang bị vũ khí và tham gia chiến đấu`,`Các cuộc đấu tranh chỉ diễn ra ở vùng rừng núi phía Bắc, không có ở thành thị`,`Nhà nước giao toàn bộ quyền chỉ huy kinh tế cho các tổ chức nước ngoài`], a:0, e:`Lời kêu gọi Toàn quốc kháng chiến nêu rõ: "Bất kì đàn ông, đàn bà, bất kì người già, người trẻ... hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp".` },
+
+      // --- CHỦ ĐỀ 4 (Bài 10, 11) ---
+      { id:`mc061`, t:4, q:`Nội dung trọng tâm tại Đại hội đại biểu toàn quốc lần thứ VI (12/1986) của Đảng Cộng sản Việt Nam là`, o:[`đổi mới đất nước toàn diện, trước hết là đổi mới tư duy kinh tế`,`cải cách hành chính công theo mô hình các nước Đông Âu`,`xây dựng chế độ mới thay thế hoàn toàn hệ thống chính trị`,`tập trung toàn bộ nguồn lực để hiện đại hóa quốc phòng`], a:0, e:`Đại hội VI (12/1986) mở ra thời kì Đổi mới đất nước, trọng tâm là đổi mới về kinh tế.` },
+      { id:`mc062`, t:4, q:`Trong đường lối đổi mới đất nước (từ tháng 12/1986), Đảng Cộng sản Việt Nam chủ trương phát triển nền kinh tế hàng hóa nhiều thành phần theo định hướng`, o:[`xã hội chủ nghĩa`,`kinh tế tự do tư bản`,`kinh tế tập trung bao cấp`,`thị trường tự do thuần túy`], a:0, e:`Đổi mới kinh tế là xóa bỏ cơ chế tập trung quan liêu bao cấp, chuyển sang nền kinh tế hàng hóa nhiều thành phần vận hành theo cơ chế thị trường định hướng XHCN.` },
+      { id:`mc063`, t:4, q:`Một trong những nguyên tắc hàng đầu được thực hiện nghiêm túc trong quá trình đổi mới ở Việt Nam là gì?`, o:[`Đảm bảo độc lập dân tộc và kiên định con đường xã hội chủ nghĩa`,`Thay đổi mục tiêu xã hội chủ nghĩa bằng mô hình đa nguyên chính trị`,`Ưu tiên mở cửa kinh tế bằng mọi giá, không cần giữ ổn định xã hội`,`Chỉ đổi mới lĩnh vực văn hóa – giáo dục mà giữ nguyên cơ chế bao cấp`], a:0, e:`Đảng khẳng định đổi mới không phải là thay đổi mục tiêu XHCN mà là làm cho mục tiêu ấy được thực hiện hiệu quả hơn trên nền tảng độc lập dân tộc.` },
+      { id:`mc064`, t:4, q:`Bối cảnh lịch sử trong nước trực tiếp đòi hỏi Đảng Cộng sản Việt Nam phải tiến hành Đổi mới năm 1986 là`, o:[`đất nước lâm vào khủng hoảng kinh tế – xã hội trầm trọng, lạm phát tăng phi mã và đời sống nhân dân khó khăn`,`nền kinh tế Việt Nam đã đạt trình độ công nghiệp hóa cao và dư thừa vốn đầu tư ra nước ngoài`,`Liên Xô và các nước Đông Âu đang ở thời kì tăng trưởng kinh tế mạnh mẽ nhất`,`Việt Nam vừa hoàn thành đàm phán gia nhập Tổ chức Thương mại Thế giới (WTO)`], a:0, e:`Trước 1986, cơ chế tập trung bao cấp bộc lộ nhiều hạn chế khiến kinh tế – xã hội khủng hoảng nghiêm trọng, đòi hỏi phải đổi mới để tồn tại và phát triển.` },
+      { id:`mc065`, t:4, q:`Trong thời kì đẩy mạnh công nghiệp hóa, hiện đại hóa và hội nhập quốc tế, việc xây dựng văn hóa và con người Việt Nam được xác định gắn với`, o:[`phát huy bản sắc dân tộc và phù hợp với xu thế tiên tiến của thời đại`,`tích cực mở rộng thị trường xuất khẩu sản phẩm văn hóa sang châu Âu`,`lấy phát triển thương mại giải trí làm cốt lõi thay thế giáo dục truyền thống`,`loại bỏ hoàn toàn các yếu tố văn hóa truyền thống để tiếp thu văn hóa phương Tây`], a:0, e:`Việt Nam xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, kết hợp giá trị truyền thống với tinh hoa nhân loại.` },
+      { id:`mc066`, t:4, q:`Chủ trương "Ba chương trình kinh tế lớn" được đề ra tại Đại hội VI (1986) bao gồm những lĩnh vực nào?`, o:[`Lương thực – thực phẩm, hàng tiêu dùng và hàng xuất khẩu`,`Công nghiệp nặng, năng lượng hạt nhân và hàng không vũ trụ`,`Khai thác dầu khí, sản xuất ô tô và phần mềm viễn thông`,`Tài chính ngân hàng, bảo hiểm quốc tế và bất động sản`], a:0, e:`Đại hội VI xác định tập trung vào 3 chương trình kinh tế lớn: lương thực – thực phẩm, hàng tiêu dùng và hàng xuất khẩu nhằm ổn định đời sống và tạo tích lũy.` },
+      { id:`mc067`, t:4, q:`Thành tựu nổi bật về nông nghiệp của Việt Nam ngay trong những năm đầu thực hiện công cuộc Đổi mới (1986–1995) là`, o:[`từ nước thiếu ăn kinh niên trở thành một trong những nước xuất khẩu gạo hàng đầu thế giới`,`tự động hóa 100% quy trình canh tác nông nghiệp bằng trí tuệ nhân tạo`,`xóa bỏ hoàn toàn sản xuất nông nghiệp để chuyển sang công nghiệp dịch vụ`,`nhập khẩu toàn bộ lương thực từ thị trường các nước ASEAN`], a:0, e:`Nhờ cơ chế khoán mới (Khoán 10 năm 1988), sản lượng lương thực tăng vọt, từ năm 1989 Việt Nam bắt đầu xuất khẩu gạo.` },
+      { id:`mc068`, t:4, q:`Đại hội VIII của Đảng (1996) đánh dấu Việt Nam bước vào giai đoạn mới nào của công cuộc Đổi mới?`, o:[`Đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước`,`Khởi đầu xóa bỏ chế độ tem phiếu thời chiến`,`Gia nhập Hội đồng Tương trợ Kinh tế (SEV)`,`Hoàn thành mục tiêu trở thành nước phát triển có thu nhập cao`], a:0, e:`Từ Đại hội VIII (1996), Việt Nam ra khỏi khủng hoảng kinh tế – xã hội và chuyển sang thời kì đẩy mạnh công nghiệp hóa, hiện đại hóa.` },
+      { id:`mc069`, t:4, q:`Việt Nam chính thức trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO) vào năm nào?`, o:[`Năm 2007 (11/1/2007)`,`Năm 1995 (28/7/1995)`,`Năm 1986 (18/12/1986)`,`Năm 2015 (31/12/2015)`], a:0, e:`Sau quá trình đàm phán kiên trì, Việt Nam chính thức gia nhập WTO ngày 11/1/2007, mở rộng hội nhập kinh tế quốc tế sâu rộng.` },
+      { id:`mc070`, t:4, q:`Năm 2008, thành tựu kinh tế – xã hội quan trọng nào khẳng định bước tiến mới của Việt Nam sau hơn 20 năm Đổi mới?`, o:[`Việt Nam ra khỏi nhóm nước có thu nhập thấp, bước vào nhóm nước đang phát triển có thu nhập trung bình thấp`,`Việt Nam đứng đầu thế giới về tổng giá trị xuất khẩu linh kiện điện tử`,`Việt Nam hoàn thành xây dựng mạng lưới đường sắt cao tốc xuyên quốc gia`,`Tỉ trọng nông nghiệp chiếm tới 70% tổng sản phẩm quốc nội (GDP)`], a:0, e:`Từ năm 2008, Việt Nam chính thức vượt ngưỡng nước thu nhập thấp, trở thành nước có thu nhập trung bình thấp.` },
+      { id:`mc071`, t:4, q:`Trong công cuộc Đổi mới ở Việt Nam, đổi mới hệ thống chính trị được tiến hành theo nguyên tắc nào?`, o:[`Kiên định vai trò lãnh đạo của Đảng Cộng sản Việt Nam, đổi mới từng bước, vững chắc, lấy ổn định chính trị làm tiền đề`,`Thực hiện chế độ đa đảng đối lập ngay từ đầu để thu hút vốn đầu tư nước ngoài`,`Giải thể các tổ chức chính trị – xã hội ở địa phương để giảm chi ngân sách`,`Tiến hành cải tổ chính trị ồ ạt trước khi đổi mới kinh tế`], a:0, e:`Việt Nam đổi mới đồng bộ nhưng có trọng tâm, giữ vững ổn định chính trị – xã hội làm tiền đề cho phát triển kinh tế bền vững.` },
+      { id:`mc072`, t:4, q:`Một trong những bài học kinh nghiệm lớn từ công cuộc Đổi mới (1986 đến nay) về mối quan hệ giữa nội lực và ngoại lực là`, o:[`kết hợp chặt chẽ sức mạnh dân tộc với sức mạnh thời đại, phát huy nội lực là quyết định, tranh thủ tối đa ngoại lực`,`coi nguồn vốn vay nước ngoài là yếu tố duy nhất quyết định tốc độ tăng trưởng`,`hạn chế giao lưu quốc tế để bảo vệ các ngành sản xuất thủ công trong nước`,`chỉ tập trung vào thị trường nội địa và giảm dần kim ngạch xuất khẩu`], a:0, e:`Phát huy cao độ nội lực kết hợp khai thác hiệu quả ngoại lực thông qua hội nhập quốc tế giúp Việt Nam phát triển nhanh và bền vững.` },
+      { id:`mc073`, t:4, q:`Thành tựu về xóa đói, giảm nghèo của Việt Nam trong thời kì Đổi mới được cộng đồng quốc tế đánh giá như thế nào?`, o:[`Là một trong những quốc gia hoàn thành sớm nhiều Mục tiêu Phát triển Thiên niên kỉ (MDGs) của Liên hợp quốc`,`Chỉ giảm được tỉ lệ nghèo ở hai thành phố lớn là Hà Nội và TP. Hồ Chí Minh`,`Không có sự thay đổi đáng kể so với giai đoạn trước năm 1986`,`Chủ yếu dựa vào viện trợ lương thực khẩn cấp hàng năm của nước ngoài`], a:0, e:`Việt Nam được Liên hợp quốc ghi nhận là điểm sáng về xóa đói giảm nghèo, nâng cao chỉ số phát triển con người (HDI) và hoàn thành sớm nhiều MDGs.` },
+      { id:`mc074`, t:4, q:`Đổi mới tư duy về cơ cấu kinh tế trong công cuộc Đổi mới ở Việt Nam thể hiện rõ qua xu hướng chuyển dịch nào?`, o:[`Giảm dần tỉ trọng nông – lâm – ngư nghiệp, tăng tỉ trọng công nghiệp – xây dựng và dịch vụ trong GDP`,`Tăng mạnh tỉ trọng nông nghiệp tự cung tự cấp và thu hẹp khu vực dịch vụ`,`Loại bỏ hoàn toàn thành phần kinh tế tư nhân và kinh tế có vốn đầu tư nước ngoài`,`Khôi phục cơ chế giao chỉ tiêu pháp lệnh cho tất cả các nhà máy xí nghiệp`], a:0, e:`Cơ cấu kinh tế chuyển dịch tích cực theo hướng công nghiệp hóa, hiện đại hóa và kinh tế số, nâng cao năng suất lao động.` },
+      { id:`mc075`, t:4, q:`Quan điểm chỉ đạo "Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng" trong công cuộc Đổi mới nhấn mạnh bài học nào?`, o:[`Đổi mới phải vì lợi ích của nhân dân, dựa vào nhân dân và phát huy quyền làm chủ của nhân dân`,`Mọi quyết định phát triển kinh tế chỉ do các tập đoàn đa quốc gia đề xuất`,`Hạn chế vai trò giám sát của các tổ chức xã hội đối với chính quyền địa phương`,`Ưu tiên lợi nhuận của doanh nghiệp trước các chính sách an sinh xã hội`], a:0, e:`Bài học lấy dân làm gốc, mọi chủ trương đường lối xuất phát từ thực tiễn và nguyện vọng chính đáng của nhân dân.` },
+      { id:`mc076`, t:4, q:`Hiệp định Thương mại tự do (FTA) thế hệ mới tiêu biểu mà Việt Nam tham gia kí kết và thực thi trong giai đoạn hội nhập sâu rộng là`, o:[`CPTPP và EVFTA`,`Hiệp định Giơ-ne-vơ và Hiệp định Pa-ri`,`Kế hoạch Mác-san và Định ước Hen-xin-ki`,`Hiệp ước Vác-sa-va và Tuyên bố Băng Cốc`], a:0, e:`Việt Nam tham gia nhiều FTA thế hệ mới tiêu chuẩn cao như CPTPP, EVFTA, RCEP, khẳng định vị thế mắt xích quan trọng trong chuỗi cung ứng toàn cầu.` },
+      { id:`mc077`, t:4, q:`Tính đến năm 2025, kết quả nổi bật về đối ngoại và vị thế quốc tế của Việt Nam sau gần 40 năm Đổi mới là`, o:[`có quan hệ ngoại giao với hơn 190 quốc gia, thiết lập mạng lưới Đối tác chiến lược và Đối tác chiến lược toàn diện với nhiều cường quốc`,`chỉ thiết lập quan hệ ngoại giao chính thức với các nước thành viên ASEAN`,`duy trì chính sách không tham gia bất kì diễn đàn đa phương nào trên thế giới`,`đóng cửa toàn bộ thị trường tài chính đối với các nhà đầu tư khu vực Đông Á`], a:0, e:`Việt Nam đã nâng tầm vị thế quốc tế, là Đối tác chiến lược toàn diện của tất cả 5 nước Ủy viên thường trực Hội đồng Bảo an LHQ cùng nhiều nước khác.` },
+      { id:`mc078`, t:4, q:`Yếu tố nào dưới đây KHÔNG phải là bài học kinh nghiệm của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay?`, o:[`Thực hiện đa nguyên chính trị, đa đảng đối lập ngay trong giai đoạn đầu chuyển đổi kinh tế`,`Kiên trì mục tiêu độc lập dân tộc và chủ nghĩa xã hội trên nền tảng chủ nghĩa Mác – Lê-nin, tư tưởng Hồ Chí Minh`,`Đổi mới toàn diện, đồng bộ, có bước đi phù hợp từ thấp đến cao`,`Tôn trọng quy luật khách quan, xuất phát từ thực tiễn và gắn kết xây dựng với bảo vệ Tổ quốc`], a:0, e:`Giữ vững vai trò lãnh đạo duy nhất của Đảng Cộng sản Việt Nam và ổn định chính trị là nguyên tắc bất biến của công cuộc Đổi mới.` },
+
+      // --- CHỦ ĐỀ 5 & 6 (Bài 12–17) ---
+      { id:`mc079`, t:5, q:`Hoạt động đối ngoại tiêu biểu của Nguyễn Ái Quốc trong những năm 1920 nhằm đoàn kết các dân tộc bị áp bức trên thế giới là`, o:[`tham gia sáng lập Hội Liên hiệp thuộc địa tại Pa-ri (1921)`,`kí kết Hiệp định Sơ bộ với đại diện Chính phủ Pháp tại Hà Nội`,`dự Hội nghị I-an-ta với các nguyên thủ quốc gia Đồng minh`,`đại diện Việt Nam gia nhập Diễn đàn Hợp tác Kinh tế châu Á – Thái Bình Dương (APEC)`], a:0, e:`Năm 1921, Nguyễn Ái Quốc cùng các nhà cách mạng từ các thuộc địa Pháp thành lập Hội Liên hiệp thuộc địa tại Pa-ri và xuất bản báo Người cùng khổ.` },
+      { id:`mc080`, t:5, q:`Trong những năm 1945–1946, sách lược đối ngoại mềm dẻo của Chính phủ Việt Nam Dân chủ Cộng hòa nhằm đối phó với quân Tưởng và thực dân Pháp là`, o:[`"hòa với Tưởng để đánh Pháp" (trước 3/1946) và "hòa với Pháp để đuổi Tưởng" (từ 3/1946)`,`tuyên chiến đồng thời với cả quân đội Tưởng Giới Thạch và thực dân Pháp ngay tháng 9/1945`,`nhượng bộ toàn bộ quyền kiểm soát Hà Nội cho quân đội Anh`,`kí hiệp ước liên minh quân sự lâu dài với chính quyền Bảo Đại`], a:0, e:`Chủ tịch Hồ Chí Minh thực hiện sách lược "thêm bạn, bớt thù", phân hóa kẻ thù để bảo vệ chính quyền cách mạng non trẻ và chuẩn bị lực lượng.` },
+      { id:`mc081`, t:5, q:`Sự kiện đối ngoại quan trọng nào vào đầu năm 1950 đã giúp cuộc kháng chiến chống Pháp của Việt Nam thoát khỏi thế bị bao vây cô lập?`, o:[`Trung Quốc, Liên Xô và các nước dân chủ nhân dân lần lượt công nhận và đặt quan hệ ngoại giao với Việt Nam Dân chủ Cộng hòa`,`Mỹ công nhận Chính phủ Việt Nam Dân chủ Cộng hòa và ngừng viện trợ cho Pháp`,`Pháp tuyên bố rút hết quân đội khỏi Đông Dương mà không cần đàm phán`,`Việt Nam chính thức trở thành thành viên sáng lập của Liên hợp quốc`], a:0, e:`Tháng 1/1950, Trung Quốc, Liên Xô và các nước XHCN thiết lập quan hệ ngoại giao với Việt Nam, mở ra hậu phương quốc tế rộng lớn.` },
+      { id:`mc082`, t:5, q:`Trong cuộc kháng chiến chống Mỹ (1954–1975), mặt trận ngoại giao đóng vai trò như thế nào cùng với mặt trận quân sự và chính trị?`, o:[`Là một mặt trận có tầm quan trọng chiến lược, vừa đấu tranh vừa thúc đẩy kết thúc chiến tranh bằng thắng lợi trên bàn đàm phán Pa-ri`,`Chỉ là hoạt động phụ trợ mang tính lễ tân, không tác động tới cục diện chiến trường`,`Bắt đầu hình thành chỉ sau khi Chiến dịch Hồ Chí Minh kết thúc thắng lợi`,`Thay thế hoàn toàn vai trò của lực lượng vũ trang giải phóng miền Nam`], a:0, e:`Đấu tranh "vừa đánh, vừa đàm" tạo nên sức mạnh tổng hợp quân sự – chính trị – ngoại giao, đỉnh cao là Hiệp định Pa-ri năm 1973.` },
+      { id:`mc083`, t:5, q:`Đường lối đối ngoại của Việt Nam trong thời kì Đổi mới (từ 1986 đến nay) được khái quát qua phương châm nào sau đây?`, o:[`Độc lập, tự chủ, hòa bình, hữu nghị, hợp tác và phát triển; đa phương hóa, đa dạng hóa quan hệ đối ngoại`,`Chỉ thiết lập quan hệ thương mại song phương với các quốc gia có chung biên giới đất liền`,`Đứng ngoài mọi tổ chức kinh tế quốc tế để tránh phụ thuộc vào thị trường bên ngoài`,`Ưu tiên liên minh quân sự khép kín với một cường quốc duy nhất`], a:0, e:`Việt Nam là bạn, là đối tác tin cậy và thành viên có trách nhiệm của cộng đồng quốc tế, thực hiện đa phương hóa, đa dạng hóa.` },
+      { id:`mc084`, t:5, q:`Năm 1995 đánh dấu hai sự kiện đối ngoại bước ngoặt nào của Việt Nam trên con đường phá thế bao vây cấm vận và hội nhập quốc tế?`, o:[`Gia nhập ASEAN (28/7/1995) và bình thường hóa quan hệ ngoại giao với Hoa Kì (11/7/1995)`,`Gia nhập Liên hợp quốc và bình thường hóa quan hệ với Trung Quốc`,`Kí Hiệp định Thương mại tự do Việt Nam – EU và gia nhập WTO`,`Đảm nhiệm vai trò Chủ tịch luân phiên ASEAN và Ủy viên không thường trực HĐBA LHQ`], a:0, e:`Tháng 7/1995, Việt Nam bình thường hóa quan hệ với Mỹ (11/7) và gia nhập ASEAN (28/7), mở ra chương mới trong hội nhập khu vực và quốc tế.` },
+      { id:`mc085`, t:5, q:`Sự kiện ngày 5/6/1911 tại Bến cảng Nhà Rồng (Sài Gòn) ghi dấu mốc nào trong cuộc đời hoạt động của Chủ tịch Hồ Chí Minh?`, o:[`Nguyễn Tất Thành ra đi tìm đường cứu nước, mở đầu hành trình khảo nghiệm thực tiễn thế giới`,`Nguyễn Ái Quốc đọc Sơ thảo Luận cương của Lê-nin về vấn đề dân tộc và thuộc địa`,`Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất các tổ chức cộng sản thành lập Đảng Cộng sản Việt Nam`,`Chủ tịch Hồ Chí Minh trở về Cao Bằng trực tiếp lãnh đạo phong trào giải phóng dân tộc`], a:0, e:`Ngày 5/6/1911, người thanh niên Nguyễn Tất Thành lên tàu Đô đốc La-tu-sơ Tơ-rê-vin rời Bến Nhà Rồng ra đi tìm đường cứu nước.` },
+      { id:`mc086`, t:5, q:`Bước ngoặt quyết định đưa Nguyễn Ái Quốc từ người yêu nước trở thành chiến sĩ cộng sản diễn ra vào tháng 7/1920 khi Người`, o:[`đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của V.I. Lê-nin`,`thành lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu (Trung Quốc)`,`xuất bản tác phẩm Đường Kách mệnh để huấn luyện cán bộ cách mạng`,`viết bản Yêu sách của nhân dân An Nam gửi tới Hội nghị Véc-xai`], a:0, e:`Tháng 7/1920, đọc Luận cương của Lê-nin, Nguyễn Ái Quốc tìm thấy con đường cứu nước đúng đắn cho dân tộc Việt Nam — con đường cách mạng vô sản.` },
+      { id:`mc087`, t:5, q:`Công lao to lớn đầu tiên của Nguyễn Ái Quốc đối với lịch sử dân tộc Việt Nam trong giai đoạn 1911–1930 là gì?`, o:[`Tìm ra con đường cứu nước đúng đắn và chuẩn bị về tư tưởng, chính trị, tổ chức cho sự ra đời của Đảng Cộng sản Việt Nam (1930)`,`Lãnh đạo thắng lợi cuộc kháng chiến chống thực dân Pháp tại mặt trận Điện Biên Phủ`,`Đề ra đường lối Đổi mới toàn diện đất nước tại Đại hội Đảng lần thứ VI`,`Trực tiếp chỉ huy Chiến dịch Hồ Chí Minh giải phóng hoàn toàn miền Nam`], a:0, e:`Nguyễn Ái Quốc đã chấm dứt cuộc khủng hoảng về đường lối cứu nước kéo dài nhiều thập kỉ bằng việc tìm ra con đường cách mạng vô sản và sáng lập Đảng năm 1930.` },
+      { id:`mc088`, t:5, q:`Năm 1987, Tổ chức Giáo dục, Khoa học và Văn hóa của Liên hợp quốc (UNESCO) đã thông qua Nghị quyết vinh danh Chủ tịch Hồ Chí Minh là`, o:[`Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam`,`Nhà cải cách kinh tế thị trường tiêu biểu của khu vực Đông Nam Á thế kỉ XX`,`Người sáng lập phong trào Không liên kết tại Hội nghị Băng Đung`,`Tổng Thư kí đầu tiên của Tổ chức Hiệp ước Đông Nam Á`], a:0, e:`Tại khóa họp Đại hội đồng lần thứ 24 (1987), UNESCO ra Nghị quyết 24C/18.65 vinh danh Chủ tịch Hồ Chí Minh nhân kỉ niệm 100 năm ngày sinh của Người.` },
+      { id:`mc089`, t:5, q:`Một trong những giá trị trường tồn của tư tưởng, đạo đức, phong cách Hồ Chí Minh trong lòng nhân dân Việt Nam và thế giới hiện nay là`, o:[`tinh thần yêu nước nồng nàn gắn với khát vọng hòa bình, độc lập, tự do và lòng nhân ái bao dung`,`chủ trương tách biệt nền văn hóa dân tộc khỏi mọi giao lưu với nền văn minh nhân loại`,`tư tưởng đề cao lợi ích cá nhân lên trên lợi ích chung của cộng đồng và Tổ quốc`,`chính sách đóng cửa kinh tế để tự túc hoàn toàn trong thời đại số`], a:0, e:`Hồ Chí Minh là biểu tượng của khát vọng hòa bình, độc lập dân tộc, công lí xã hội và đạo đức cần, kiệm, liêm, chính, chí công vô tư.` },
+      { id:`mc090`, t:5, q:`Việc Việt Nam hai lần đảm nhiệm thành công vai trò Ủy viên không thường trực Hội đồng Bảo an Liên hợp quốc (2008–2009 và 2020–2021) khẳng định điều gì?`, o:[`Uy tín, vị thế quốc tế ngày càng cao và đóng góp có trách nhiệm của Việt Nam vào hòa bình, an ninh thế giới`,`Việt Nam đã trở thành nước có quyền phủ quyết ngang hàng với 5 nước Ủy viên thường trực`,`Việt Nam thay mặt Liên hợp quốc điều hành trực tiếp toàn bộ ngân sách viện trợ châu Á`,`Việt Nam chấm dứt tư cách thành viên tại Hiệp hội các quốc gia Đông Nam Á`], a:0, e:`Việt Nam được bầu với số phiếu tín nhiệm rất cao, thể hiện vai trò tích cực, chủ động và trách nhiệm đối với cộng đồng quốc tế.` },
+
+      // --- BỔ SUNG CÂU HỎI TỔNG HỢP CHỦ ĐỀ 1–4 ĐỂ ĐẠT 100 CÂU MC ---
+      { id:`mc091`, t:1, q:`Điểm tương đồng giữa cuộc cách mạng công nghiệp lần thứ tư và xu thế toàn cầu hóa hiện nay là`, o:[`tăng cường sự kết nối, phụ thuộc lẫn nhau giữa các nền kinh tế và đòi hỏi nguồn nhân lực chất lượng cao`,`làm chấm dứt hoàn toàn sự cạnh tranh thương mại giữa các quốc gia phát triển`,`khiến vai trò của công nghệ thông tin giảm mạnh trong quản trị xã hội`,`tạo ra một nhà nước siêu quốc gia duy nhất kiểm soát toàn cầu`], a:0, e:`Công nghệ số và toàn cầu hóa thúc đẩy kết nối xuyên biên giới, đồng thời đặt ra yêu cầu cấp thiết về đổi mới sáng tạo và nhân lực chất lượng cao.` },
+      { id:`mc092`, t:1, q:`Cơ quan Liên hợp quốc đóng vai trò giải quyết các tranh chấp pháp lí giữa các quốc gia theo luật pháp quốc tế là`, o:[`Tòa án Công lí Quốc tế (ICJ)`,`Hội đồng Kinh tế và Xã hội (ECOSOC)`,`Chương trình Phát triển Liên hợp quốc (UNDP)`,`Tổ chức Y tế Thế giới (WHO)`], a:0, e:`Tòa án Công lí Quốc tế (trụ sở tại La Hay, Hà Lan) là cơ quan tư pháp chính của Liên hợp quốc.` },
+      { id:`mc093`, t:2, q:`Khó khăn lớn nhất về nội tại mà ASEAN phải đối mặt trong tiến trình xây dựng Cộng đồng ASEAN là`, o:[`sự chênh lệch về trình độ phát triển kinh tế, thể chế chính trị và văn hóa giữa các nước thành viên`,`việc tất cả các nước thành viên đều có diện tích và dân số tương đương nhau`,`sự thiếu vắng hoàn toàn tuyến đường biển nối liền khu vực với thế giới`,`không có bất kì hiệp định thương mại nào được kí kết trong nội khối`], a:0, e:`Sự đa dạng về trình độ phát triển kinh tế (ví dụ giữa Xin-ga-po với các nước CLMV), thể chế và ngôn ngữ đòi hỏi nỗ lực thu hẹp khoảng cách phát triển.` },
+      { id:`mc094`, t:2, q:`Cơ chế hợp tác "ASEAN+3" là diễn đàn hợp tác giữa 10 nước ASEAN với ba quốc gia Đông Bắc Á nào sau đây?`, o:[`Trung Quốc, Nhật Bản, Hàn Quốc`,`Nga, Ấn Độ, Ô-xtrây-li-a`,`Mỹ, Ca-na-đa, Niu Di-lân`,`Anh, Pháp, Đức`], a:0, e:`ASEAN+3 (hình thành từ 1997) kết nối ASEAN với ba nền kinh tế lớn Đông Bắc Á là Trung Quốc, Nhật Bản và Hàn Quốc.` },
+      { id:`mc095`, t:3, q:`Tính chất dân chủ của Cách mạng tháng Tám năm 1945 được thể hiện rõ qua kết quả nào sau đây?`, o:[`Lật đổ chế độ quân chủ chuyên chế tồn tại hàng nghìn năm, lập nên nước Việt Nam Dân chủ Cộng hòa của nhân dân`,`Chia đều toàn bộ ruộng đất công và tư cho các địa chủ phong kiến ở nông thôn`,`Giữ nguyên bộ máy chính quyền thuộc địa của thực dân Pháp tại các đô thị`,`Duy trì quyền lực tuyệt đối của triều đình phong kiến nhà Nguyễn`], a:0, e:`Cách mạng tháng Tám vừa giải phóng dân tộc khỏi ách đế quốc phát xít, vừa xóa bỏ chế độ phong kiến, mang lại quyền tự do dân chủ cho nhân dân.` },
+      { id:`mc096`, t:3, q:`Chiến thắng Đường 14 – Phước Long (cuối 1974 – đầu 1975) mang ý nghĩa chiến lược như thế nào đối với Bộ Chính trị trước Xuân 1975?`, o:[`Là trận "trinh sát chiến lược", cho thấy khả năng suy yếu của quân đội Sài Gòn và khả năng can thiệp trở lại rất hạn chế của Mỹ`,`Kết thúc hoàn toàn sự tồn tại của chính quyền Việt Nam Cộng hòa tại Sài Gòn`,`Đánh bại hoàn toàn chiến lược "Chiến tranh cục bộ" của quân viễn chinh Mỹ`,`Mở ra mặt trận ngoại giao lần đầu tiên giữa Việt Nam và Hoa Kì tại Giơ-ne-vơ`], a:0, e:`Chiến thắng Phước Long (6/1/1975) củng cố quyết tâm chiến lược của Bộ Chính trị giải phóng hoàn toàn miền Nam trong năm 1975–1976.` },
+      { id:`mc097`, t:3, q:`Mối quan hệ giữa hai nhiệm vụ chiến lược của cách mạng Việt Nam giai đoạn 1954–1975 là`, o:[`xây dựng chủ nghĩa xã hội ở miền Bắc làm hậu phương vững chắc và cách mạng dân tộc dân chủ nhân dân ở miền Nam`,`tách rời hoàn toàn nhiệm vụ xây dựng miền Bắc với sự nghiệp giải phóng miền Nam`,`tập trung giải phóng miền Nam trước rồi mới tiến hành cải tạo kinh tế miền Bắc sau năm 1975`,`thực hiện đồng thời chiến tranh du kích ở cả hai miền Bắc – Nam`], a:0, e:`Đại hội III (9/1960) xác định hai nhiệm vụ chiến lược ở hai miền có quan hệ mật thiết, thúc đẩy lẫn nhau nhằm mục tiêu chung thống nhất đất nước.` },
+      { id:`mc098`, t:4, q:`Từ thực tiễn công cuộc Đổi mới ở Việt Nam (1986 đến nay), yếu tố nào được coi là động lực then chốt để phát triển nhanh và bền vững trong giai đoạn mới?`, o:[`Khoa học – công nghệ, đổi mới sáng tạo, chuyển đổi số và phát huy nguồn lực con người Việt Nam`,`Khai thác cạn kiệt tài nguyên khoáng sản thô để xuất khẩu trực tiếp`,`Phụ thuộc hoàn toàn vào lao động giản đơn giá rẻ và gia công lắp ráp`,`Thu hẹp đầu tư cho giáo dục đại học và nghiên cứu khoa học cơ bản`], a:0, e:`Trong giai đoạn đẩy mạnh CNH-HĐH gắn với kinh tế tri thức, khoa học công nghệ, đổi mới sáng tạo và nhân lực chất lượng cao là động lực đột phá.` },
+      { id:`mc099`, t:4, q:`Việc Việt Nam tham gia lực lượng gìn giữ hòa bình của Liên hợp quốc (từ năm 2014 đến nay) thể hiện rõ nét đường lối nào?`, o:[`Chủ động, tích cực hội nhập quốc tế, là thành viên có trách nhiệm vì hòa bình nhân loại`,`Thay đổi nguyên tắc quốc phòng từ tự vệ sang can thiệp quân sự ở châu Phi`,`Tập trung giải quyết các tranh chấp thương mại song phương tại châu Âu`,`Rút khỏi các hiệp định kiểm soát vũ khí thông thường tại Đông Nam Á`], a:0, e:`Cử bệnh viện dã chiến và đội công binh tham gia Phái bộ Gìn giữ hòa bình LHQ khẳng định đóng góp thiết thực của Việt Nam cho hòa bình thế giới.` },
+      { id:`mc100`, t:5, q:`Bài học lớn nhất từ hoạt động đối ngoại của Việt Nam thời kì đấu tranh giải phóng dân tộc và thời kì Đổi mới là`, o:[`kiên định độc lập, tự chủ nhưng linh hoạt, mềm dẻo về sách lược, đặt lợi ích quốc gia – dân tộc lên trên hết`,`luôn thay đổi nguyên tắc chiến lược theo từng biến động ngắn hạn của thị trường tài chính`,`chỉ hợp tác với các nước có cùng thể chế chính trị và đóng cửa với các nước khác`,`giao phó quyền quyết định chính sách đối ngoại cho các tổ chức tài chính quốc tế`], a:0, e:`Phương châm "Dĩ bất biến, ứng vạn biến" — kiên định độc lập tự chủ, lợi ích dân tộc và linh hoạt sách lược — là sợi chỉ đỏ xuyên suốt nền ngoại giao Việt Nam.` }
+    ];
+
+    // 24 CÂU HỎI ĐÚNG / SAI (Mỗi câu gồm 4 mệnh đề a, b, c, d -> 96 lệnh hỏi)
+    const TF_BANK = [
+      {
+        id:`tf001`, t:1,
+        ctx:`Đọc đoạn tư liệu sau: "Sau Chiến tranh thế giới thứ hai, tại Hội nghị I-an-ta (2/1945), ba cường quốc Liên Xô, Mỹ, Anh đã đạt được nhiều thỏa thuận quan trọng về việc kết thúc chiến tranh, thành lập tổ chức Liên hợp quốc và phân chia phạm vi ảnh hưởng ở châu Âu, châu Á."`,
+        s:[
+          { t:`Quyết định của Hội nghị I-an-ta đã trực tiếp tạo khuôn khổ cho sự hình thành Trật tự thế giới hai cực sau Chiến tranh thế giới thứ hai.`, a:true, e:`Đúng. Những thỏa thuận phân chia phạm vi ảnh hưởng giữa Liên Xô và Mỹ – phương Tây tại I-an-ta là cơ sở hình thành Trật tự hai cực I-an-ta.` },
+          { t:`Tại Hội nghị I-an-ta, ba cường quốc quyết định trao trả độc lập ngay lập tức cho tất cả các nước thuộc địa ở Đông Nam Á.`, a:false, e:`Sai. Hội nghị quy định các vùng còn lại của châu Á (Đông Nam Á, Nam Á, Tây Á) vẫn thuộc phạm vi ảnh hưởng của các nước phương Tây.` },
+          { t:`Việc thống nhất thành lập Liên hợp quốc nhằm mục đích duy trì hòa bình, an ninh quốc tế và thúc đẩy hợp tác giữa các quốc gia.`, a:true, e:`Đúng. Mục tiêu cao nhất của Liên hợp quốc được Hiến chương khẳng định là duy trì hòa bình và an ninh quốc tế.` },
+          { t:`Theo thỏa thuận I-an-ta, toàn bộ nước Đức đặt dưới sự chiếm đóng và quản lí duy nhất của quân đội Liên Xô.`, a:false, e:`Sai. Nước Đức chia làm 4 khu vực chiếm đóng của Liên Xô (Đông Đức) và Mỹ, Anh, Pháp (Tây Đức).` }
+        ]
+      },
+      {
+        id:`tf002`, t:1,
+        ctx:`Đọc thông tin về Liên hợp quốc: "Ngày 24/10/1945, Hiến chương Liên hợp quốc chính thức có hiệu lực. Trải qua gần 80 năm tồn tại, Liên hợp quốc đã có nhiều đóng góp trong việc ngăn ngừa xung đột, giải trừ quân bị và thúc đẩy phát triển bền vững."`,
+        s:[
+          { t:`Hiến chương Liên hợp quốc quy định nguyên tắc giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình.`, a:true, e:`Đúng. Đây là một trong 5 nguyên tắc cơ bản của Hiến chương Liên hợp quốc.` },
+          { t:`Mọi nghị quyết của Hội đồng Bảo an Liên hợp quốc đều có thể được thông qua nếu chỉ cần đa số quá bán các nước thành viên Đại hội đồng đồng ý, bất chấp quyền phủ quyết.`, a:false, e:`Sai. Nghị quyết về các vấn đề quan trọng của Hội đồng Bảo an đòi hỏi sự nhất trí của cả 5 nước Ủy viên thường trực (quyền phủ quyết).` },
+          { t:`Liên hợp quốc đóng vai trò thúc đẩy quyền con người, cứu trợ nhân đạo và thông qua Chương trình nghị sự 2030 vì sự phát triển bền vững.`, a:true, e:`Đúng. Phát triển kinh tế – xã hội, nhân đạo và quyền con người là trụ cột hoạt động lớn của Liên hợp quốc.` },
+          { t:`Việt Nam gia nhập Liên hợp quốc ngay từ năm 1945 với tư cách là một trong 50 nước sáng lập đầu tiên.`, a:false, e:`Sai. Việt Nam chính thức gia nhập Liên hợp quốc ngày 20/9/1977 (thành viên thứ 149).` }
+        ]
+      },
+      {
+        id:`tf003`, t:1,
+        ctx:`Đọc đoạn nhận định: "Từ đầu những năm 70 của thế kỉ XX, xu thế hòa hoãn Đông – Tây xuất hiện. Tuy nhiên, phải đến cuối thập niên 80 và đầu thập niên 90, cục diện đối đầu hai cực mới thực sự chấm dứt."`,
+        s:[
+          { t:`Định ước Hen-xin-ki (1975) là một biểu hiện tiêu biểu cho xu thế hòa hoãn Đông – Tây trong thập niên 1970.`, a:true, e:`Đúng. Định ước Hen-xin-ki tạo cơ chế hợp tác và giải quyết hòa bình các vấn đề an ninh ở châu Âu.` },
+          { t:`Cuộc gặp gỡ giữa M. Goóc-ba-chốp và G. Bu-sơ tại Man-ta (12/1989) đã chính thức chấm dứt Chiến tranh lạnh.`, a:true, e:`Đúng. Tại đảo Man-ta (12/1989), hai nhà lãnh đạo Xô – Mỹ tuyên bố chấm dứt Chiến tranh lạnh.` },
+          { t:`Sự sụp đổ của Trật tự hai cực I-an-ta năm 1991 đồng nghĩa với việc Mỹ trở thành siêu cường duy nhất chi phối tuyệt đối mọi vấn đề toàn cầu mà không gặp sự cạnh tranh nào.`, a:false, e:`Sai. Dù Mỹ vươn lên vị trí siêu cường hàng đầu nhưng thế giới nhanh chóng vận động theo xu thế đa cực với sự trỗi dậy của Trung Quốc, EU, Nhật Bản, Nga, Ấn Độ.` },
+          { t:`Sau Chiến tranh lạnh, xu thế đối thoại, hợp tác và lấy phát triển kinh tế làm trọng tâm trở thành xu thế chủ đạo trong quan hệ quốc tế.`, a:true, e:`Đúng. Các quốc gia chuyển trọng tâm sang cạnh tranh kinh tế, khoa học – công nghệ và hợp tác phát triển.` }
+        ]
+      },
+      {
+        id:`tf004`, t:1,
+        ctx:`Về Trật tự thế giới sau Chiến tranh lạnh: "Thế giới bước vào thời kì quá độ hướng tới một trật tự đa cực, nhiều trung tâm. Bên cạnh xu thế hợp tác và hội nhập sâu rộng, vẫn tồn tại những xung đột cục bộ, cạnh tranh chiến lược và các thách thức an ninh phi truyền thống."`,
+        s:[
+          { t:`Trong trật tự đa cực, quyền lực kinh tế, chính trị không tập trung vào một quốc gia duy nhất mà phân bổ ở nhiều trung tâm lớn.`, a:true, e:`Đúng. Các trung tâm lớn gồm Mỹ, Trung Quốc, Liên minh châu Âu, Nhật Bản, Liên bang Nga, Ấn Độ…` },
+          { t:`Sau năm 1991, toàn bộ các cuộc xung đột vũ trang và tranh chấp lãnh thổ trên thế giới đã chấm dứt vĩnh viễn.`, a:false, e:`Sai. Dù hòa bình là xu thế chủ đạo, thế giới vẫn xảy ra xung đột khu vực, nội chiến, khủng bố và thách thức an ninh phi truyền thống.` },
+          { t:`Biến đổi khí hậu, dịch bệnh xuyên biên giới và an ninh mạng là những thách thức an ninh phi truyền thống đòi hỏi hợp tác toàn cầu.`, a:true, e:`Đúng. Không một quốc gia đơn lẻ nào có thể tự giải quyết các vấn đề toàn cầu này.` },
+          { t:`Sự trỗi dậy mạnh mẽ của Trung Quốc và sự liên kết của Liên minh châu Âu (EU) là những nhân tố làm suy yếu xu thế đa cực.`, a:false, e:`Sai. Ngược lại, sự lớn mạnh của Trung Quốc, EU, Ấn Độ… chính là động lực thúc đẩy xu thế đa cực.` }
+        ]
+      },
+      {
+        id:`tf005`, t:2,
+        ctx:`Đọc tư liệu về ASEAN: "Ngày 8/8/1967, tại Băng Cốc (Thái Lan), năm quốc gia Đông Nam Á đã ra tuyên bố thành lập Hiệp hội các quốc gia Đông Nam Á (ASEAN), đặt nền móng cho một tổ chức hợp tác khu vực bền vững."`,
+        s:[
+          { t:`Năm nước sáng lập ASEAN gồm In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan.`, a:true, e:`Đúng. Đây là 5 nước kí Tuyên bố Băng Cốc ngày 8/8/1967.` },
+          { t:`Ngay từ khi thành lập năm 1967, ASEAN đã kết nạp tất cả các quốc gia thuộc bán đảo Đông Dương vào tổ chức.`, a:false, e:`Sai. Trong bối cảnh Chiến tranh lạnh, phải đến giai đoạn 1995–1999 thì Việt Nam, Lào, Mi-an-ma, Cam-pu-chia mới lần lượt gia nhập.` },
+          { t:`Hiệp ước Ba-li năm 1976 xác định nguyên tắc tôn trọng chủ quyền, không can thiệp vào công việc nội bộ của nhau.`, a:true, e:`Đúng. Hiệp ước Thân thiện và Hợp tác ở Đông Nam Á (TAC) là chuẩn mực ứng xử cốt lõi của ASEAN.` },
+          { t:`Mục tiêu thành lập ASEAN là hình thành một liên minh quân sự phòng thủ chung để tiến hành chiến tranh chống các nước ngoài khu vực.`, a:false, e:`Sai. ASEAN là tổ chức hợp tác khu vực về kinh tế, văn hóa, xã hội và hòa bình, không phải liên minh quân sự.` }
+        ]
+      },
+      {
+        id:`tf006`, t:2,
+        ctx:`Về quá trình mở rộng và hình thành Cộng đồng ASEAN: "Từ 5 thành viên ban đầu năm 1967, ASEAN đã từng bước mở rộng thành ASEAN 10 vào năm 1999 và chính thức thành lập Cộng đồng ASEAN vào cuối năm 2015."`,
+        s:[
+          { t:`Việt Nam gia nhập ASEAN ngày 28/7/1995, đánh dấu bước khởi đầu cho quá trình mở rộng ASEAN ra toàn Đông Nam Á.`, a:true, e:`Đúng. Việt Nam là thành viên thứ 7, mở đường cho Lào, Mi-an-ma (1997) và Cam-pu-chia (1999).` },
+          { t:`Hiến chương ASEAN (2007) đã đặt cơ sở pháp lí và thể chế để thúc đẩy tiến trình xây dựng Cộng đồng ASEAN.`, a:true, e:`Đúng. Hiến chương ASEAN có hiệu lực từ 2008 trao tư cách pháp nhân cho ASEAN.` },
+          { t:`Cộng đồng ASEAN thành lập ngày 31/12/2015 gồm 3 trụ cột là Chính trị – An ninh, Kinh tế và Văn hóa – Xã hội.`, a:true, e:`Đúng. Đây là ba trụ cột bổ trợ lẫn nhau nhằm hướng tới một ASEAN gắn kết, tự cường và lấy người dân làm trung tâm.` },
+          { t:`Khi gia nhập Cộng đồng Kinh tế ASEAN (AEC), các nước thành viên phải xóa bỏ đồng tiền riêng để dùng chung một đồng tiền duy nhất.`, a:false, e:`Sai. AEC hướng tới thị trường và cơ sở sản xuất chung, lưu chuyển tự do hàng hóa, dịch vụ, đầu tư… chứ không lập đồng tiền chung.` }
+        ]
+      },
+      {
+        id:`tf007`, t:2,
+        ctx:`Về vai trò và thách thức của Cộng đồng ASEAN: "Sau năm 2015, ASEAN tiếp tục triển khai Tầm nhìn Cộng đồng ASEAN 2025, khẳng định vai trò trung tâm trong cấu trúc khu vực châu Á – Thái Bình Dương."`,
+        s:[
+          { t:`Vai trò trung tâm của ASEAN thể hiện qua việc dẫn dắt các diễn đàn đối thoại như ARF, EAS, ASEAN+3.`, a:true, e:`Đúng. ASEAN giữ vai trò điều phối, kết nối các cường quốc tại nhiều cơ chế hợp tác khu vực.` },
+          { t:`Nguyên tắc đồng thuận giúp bảo đảm tiếng nói bình đẳng giữa các nước thành viên nhưng đôi khi làm chậm quá trình ra quyết định trước vấn đề nhạy cảm.`, a:true, e:`Đúng. Sự khác biệt lợi ích quốc gia khiến việc đạt đồng thuận tuyệt đối gặp thách thức trong một số vấn đề khu vực.` },
+          { t:`Cộng đồng Văn hóa – Xã hội ASEAN (ASCC) tập trung thúc đẩy phúc lợi xã hội, bảo vệ môi trường và bản sắc chung khu vực.`, a:true, e:`Đúng. ASCC hướng tới cộng đồng hòa đồng, bền vững và nâng cao chất lượng cuộc sống người dân.` },
+          { t:`Hiện nay giữa 10 quốc gia ASEAN đã hoàn toàn không còn sự chênh lệch về thu nhập bình quân đầu người và trình độ công nghệ.`, a:false, e:`Sai. Thu hẹp khoảng cách phát triển giữa các nước thành viên vẫn là thách thức nội khối lớn của ASEAN.` }
+        ]
+      },
+      {
+        id:`tf008`, t:3,
+        ctx:`Đọc tư liệu về Cách mạng tháng Tám năm 1945: "Dưới sự lãnh đạo của Đảng và Chủ tịch Hồ Chí Minh, chỉ trong vòng 15 ngày (14–28/8/1945), nhân dân cả nước đã nhất tề nổi dậy giành chính quyền thắng lợi, lập nên nước Việt Nam Dân chủ Cộng hòa."`,
+        s:[
+          { t:`Thời cơ thuận lợi của Tổng khởi nghĩa tháng Tám xuất hiện khi phát xít Nhật đầu hàng Đồng minh và quân Đồng minh chưa vào Đông Dương.`, a:true, e:`Đúng. Đây là điều kiện khách quan chín muồi kết hợp với sự chuẩn bị chu đáo suốt 15 năm của Đảng và nhân dân.` },
+          { t:`Thắng lợi tại Hà Nội (19/8), Huế (23/8) và Sài Gòn (25/8) giữ vai trò quyết định đối với thắng lợi của Cách mạng tháng Tám trên phạm vi cả nước.`, a:true, e:`Đúng. Giành chính quyền ở các trung tâm đầu não chính trị – kinh tế đã làm tê liệt hoàn toàn bộ máy thống trị của địch.` },
+          { t:`Cách mạng tháng Tám năm 1945 thành công hoàn toàn là do yếu tố may mắn khách quan, không cần quá trình chuẩn bị lực lượng từ trước.`, a:false, e:`Sai. Sự chuẩn bị lâu dài về đường lối, lực lượng chính trị, lực lượng vũ trang và căn cứ địa là nhân tố chủ quan quyết định.` },
+          { t:`Thắng lợi của Cách mạng tháng Tám đã mở ra kỉ nguyên mới: độc lập dân tộc gắn liền với chủ nghĩa xã hội ở Việt Nam.`, a:true, e:`Đúng. Nhân dân Việt Nam từ thân phận nô lệ trở thành người làm chủ đất nước, mở ra kỉ nguyên độc lập, tự do.` }
+        ]
+      },
+      {
+        id:`tf009`, t:3,
+        ctx:`Đọc tư liệu về cuộc kháng chiến chống Pháp (1945–1954): "Cuộc kháng chiến của nhân dân Việt Nam diễn ra trong điều kiện ban đầu bị bao vây cô lập, lực lượng chênh lệch, nhưng từng bước chuyển hóa tương quan lực lượng để đi đến thắng lợi quyết định tại Điện Biên Phủ."`,
+        s:[
+          { t:`Chiến thắng Việt Bắc thu – đông 1947 đã đánh bại hoàn toàn âm mưu "đánh nhanh, thắng nhanh" của thực dân Pháp.`, a:true, e:`Đúng. Pháp buộc phải chuyển sang đánh lâu dài và thực hiện chính sách "lấy chiến tranh nuôi chiến tranh, dùng người Việt đánh người Việt".` },
+          { t:`Chiến thắng Biên giới thu – đông 1950 giúp quân dân Việt Nam giành thế chủ động trên chiến trường chính Bắc Bộ.`, a:true, e:`Đúng. Chiến thắng Biên giới khai thông con đường liên lạc với hậu phương quốc tế và mở ra bước phát triển mới.` },
+          { t:`Trong kháng chiến chống Pháp, quân dân ta chỉ tiến hành chiến tranh chính quy ở rừng núi mà không tổ chức đấu tranh ở vùng địch hậu hay đô thị.`, a:false, e:`Sai. Kháng chiến diễn ra toàn diện trên cả ba vùng chiến lược (rừng núi, đồng bằng, đô thị) kết hợp chiến tranh du kích với chiến tranh chính quy.` },
+          { t:`Chiến thắng Điện Biên Phủ (7/5/1954) đã trực tiếp buộc Chính phủ Pháp phải kí Hiệp định Giơ-ne-vơ, công nhận độc lập, chủ quyền của ba nước Đông Dương.`, a:true, e:`Đúng. Thắng lợi quân sự quyết định tại Điện Biên Phủ tạo thế mạnh áp đảo cho phái đoàn ta tại Hội nghị Giơ-ne-vơ.` }
+        ]
+      },
+      {
+        id:`tf010`, t:3,
+        ctx:`Đọc tư liệu về giai đoạn 1945–1946: "Trước tình thế ngàn cân treo sợi tóc sau Cách mạng tháng Tám, Chính phủ ta đã thực hiện sách lược ngoại giao mềm dẻo, kí Hiệp định Sơ bộ (6/3/1946) và Tạm ước (14/9/1946) với Pháp."`,
+        s:[
+          { t:`Việc kí Hiệp định Sơ bộ (6/3/1946) nhằm mục đích đuổi nhanh 20 vạn quân Trung Hoa Dân quốc ra khỏi miền Bắc và tranh thủ thời gian chuẩn bị kháng chiến.`, a:true, e:`Đúng. Đây là sách lược "hòa để tiến", tránh cùng lúc phải đối đầu nhiều kẻ thù mạnh.` },
+          { t:`Sau khi kí Hiệp định Sơ bộ, thực dân Pháp đã nghiêm chỉnh tôn trọng hoàn toàn nền độc lập và chủ quyền thống nhất của Việt Nam.`, a:false, e:`Sai. Pháp bội ước, tiếp tục lấn chiếm Nam Bộ và gửi tối hậu thư đòi tước vũ khí lực lượng tự vệ ở Hà Nội, dẫn tới Toàn quốc kháng chiến 19/12/1946.` },
+          { t:`Lời kêu gọi Toàn quốc kháng chiến (19/12/1946) của Chủ tịch Hồ Chí Minh khẳng định quyết tâm "thà hi sinh tất cả, chứ nhất định không chịu mất nước".`, a:true, e:`Đúng. Đây là văn kiện lịch sử hiệu triệu toàn dân đứng lên bảo vệ nền độc lập dân tộc.` },
+          { t:`Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16 cuối năm 1946 đầu năm 1947 đã tiêu diệt toàn bộ quân đội Pháp tại Đông Dương.`, a:false, e:`Sai. Mục tiêu của cuộc chiến đấu là giam chân địch trong thành phố để cơ quan đầu não và lực lượng chủ lực rút lên Việt Bắc an toàn.` }
+        ]
+      },
+      {
+        id:`tf011`, t:3,
+        ctx:`Về cuộc kháng chiến chống Mỹ, cứu nước (1954–1975): "Để đối phó với các chiến lược chiến tranh xâm lược của đế quốc Mỹ ở miền Nam, quân dân Việt Nam đã kết hợp chặt chẽ giữa đấu tranh quân sự, chính trị và ngoại giao."`,
+        s:[
+          { t:`Phong trào "Đồng khởi" (1959–1960) đánh dấu bước chuyển của cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công.`, a:true, e:`Đúng. Đồng khởi làm tan rã từng mảng lớn bộ máy cai trị của chính quyền Ngô Đình Diệm ở nông thôn.` },
+          { t:`Chiến thắng Vạn Tường (8/1965) mở đầu cao trào "Tìm Mỹ mà đánh, lùng ngụy mà diệt" trong thời kì chống chiến lược "Chiến tranh cục bộ".`, a:true, e:`Đúng. Vạn Tường chứng tỏ quân giải phóng miền Nam đủ sức đánh bại quân viễn chinh Mỹ có trang bị hiện đại.` },
+          { t:`Hiệp định Pa-ri năm 1973 quy định quân đội Mỹ và quân đồng minh rút khỏi miền Nam nhưng vẫn để lại hàng chục vạn quân chiến đấu Mỹ đóng tại Sài Gòn.`, a:false, e:`Sai. Theo Hiệp định Pa-ri (27/1/1973), Hoa Kì phải rút hết quân viễn chinh và quân các nước đồng minh khỏi miền Nam Việt Nam.` },
+          { t:`Chiến dịch Hồ Chí Minh (26–30/4/1975) là đỉnh cao của cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975, giải phóng hoàn toàn miền Nam.`, a:true, e:`Đúng. Trưa 30/4/1975, lá cờ cách mạng tung bay trên nóc Dinh Độc Lập, kết thúc thắng lợi cuộc kháng chiến chống Mỹ.` }
+        ]
+      },
+      {
+        id:`tf012`, t:3,
+        ctx:`Về ý nghĩa cuộc kháng chiến chống Mỹ (1954–1975): "Thắng lợi của nhân dân Việt Nam không chỉ có ý nghĩa trọng đại đối với lịch sử dân tộc mà còn mang tầm vóc quốc tế và tính thời đại sâu sắc."`,
+        s:[
+          { t:`Cuộc kháng chiến chống Mỹ thắng lợi đã kết thúc 21 năm chiến đấu anh dũng và hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân trên cả nước.`, a:true, e:`Đúng. Đất nước hoàn toàn độc lập, thống nhất và tiến lên chủ nghĩa xã hội.` },
+          { t:`Thắng lợi này cổ vũ mạnh mẽ phong trào đấu tranh vì hòa bình, độc lập dân tộc và dân chủ trên thế giới.`, a:true, e:`Đúng. Việt Nam trở thành biểu tượng của chủ nghĩa anh hùng cách mạng trước thế lực đế quốc hùng mạnh.` },
+          { t:`Thắng lợi mùa Xuân năm 1975 là kết quả riêng của cuộc đấu tranh ngoại giao, không có sự đóng góp của hậu phương miền Bắc.`, a:false, e:`Sai. Hậu phương miền Bắc đóng vai trò quyết định nhất về sức người, sức của qua đường Hồ Chí Minh trên bộ và trên biển.` },
+          { t:`Sự lãnh đạo sáng suốt của Đảng với đường lối độc lập, tự chủ là nhân tố hàng đầu quyết định thắng lợi của cuộc kháng chiến.`, a:true, e:`Đúng. Đây là bài học cốt lõi xuyên suốt mọi thắng lợi của cách mạng Việt Nam.` }
+        ]
+      },
+      {
+        id:`tf013`, t:3,
+        ctx:`Về đấu tranh bảo vệ Tổ quốc từ sau tháng 4/1975 đến nay: "Ngay sau khi đất nước thống nhất, nhân dân Việt Nam phải tiếp tục tiến hành các cuộc chiến đấu bảo vệ chủ quyền ở biên giới Tây Nam, biên giới phía Bắc và đấu tranh bảo vệ chủ quyền biển, đảo."`,
+        s:[
+          { t:`Trong cuộc chiến đấu bảo vệ biên giới Tây Nam, quân tình nguyện Việt Nam đã giúp nhân dân Cam-pu-chia lật đổ chế độ diệt chủng Pôn Pốt (7/1/1979).`, a:true, e:`Đúng. Đây vừa là hành động tự vệ chính đáng, vừa thể hiện nghĩa vụ quốc tế cao cả.` },
+          { t:`Cuộc chiến đấu bảo vệ biên giới phía Bắc (bắt đầu từ 17/2/1979) thể hiện ý chí kiên quyết bảo vệ từng tấc đất thiêng liêng của Tổ quốc.`, a:true, e:`Đúng. Quân dân 6 tỉnh biên giới phía Bắc đã anh dũng chiến đấu bảo vệ chủ quyền lãnh thổ.` },
+          { t:`Việt Nam luôn chủ trương sử dụng biện pháp vũ lực để giải quyết mọi tranh chấp trên Biển Đông thay vì đối thoại ngoại giao.`, a:false, e:`Sai. Việt Nam kiên trì giải quyết tranh chấp bằng biện pháp hòa bình trên cơ sở luật pháp quốc tế (UNCLOS 1982).` },
+          { t:`Việc xây dựng thế trận quốc phòng toàn dân gắn với thế trận an ninh nhân dân là bài học quan trọng để bảo vệ Tổ quốc từ sớm, từ xa.`, a:true, e:`Đúng. Kết hợp phát triển kinh tế – xã hội với củng cố quốc phòng, an ninh giúp bảo vệ vững chắc Tổ quốc trong tình hình mới.` }
+        ]
+      },
+      {
+        id:`tf014`, t:3,
+        ctx:`Về các bài học lịch sử của chiến tranh bảo vệ Tổ quốc (1945–nay): "Trải qua nhiều cuộc chiến tranh ác liệt, dân tộc Việt Nam đã đúc kết được những bài học quý báu về nghệ thuật lãnh đạo, tổ chức lực lượng và kết hợp sức mạnh dân tộc với sức mạnh thời đại."`,
+        s:[
+          { t:`Phát huy tinh thần yêu nước và sức mạnh khối đại đoàn kết toàn dân tộc là nhân tố xuyên suốt tạo nên sức mạnh vô địch.`, a:true, e:`Đúng. Toàn dân đoàn kết trong các mặt trận thống nhất (Việt Minh, Liên Việt, Mặt trận Tổ quốc) tạo nên chiến tranh nhân dân.` },
+          { t:`Nghệ thuật quân sự Việt Nam là lấy nhỏ đánh lớn, lấy ít địch nhiều, kết hợp chiến tranh du kích với chiến tranh chính quy.`, a:true, e:`Đúng. Nghệ thuật quân sự sáng tạo giúp quân dân ta đánh bại các đội quân xâm lược có tiềm lực mạnh hơn nhiều lần.` },
+          { t:`Trong thời đại ngày nay, bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại không còn phù hợp nữa.`, a:false, e:`Sai. Trong bối cảnh toàn cầu hóa, tranh thủ sự ủng hộ quốc tế và luật pháp quốc tế càng đóng vai trò thiết yếu để bảo vệ chủ quyền.` },
+          { t:`Xây dựng hậu phương vững mạnh toàn diện cả về chính trị, kinh tế và văn hóa là điều kiện bảo đảm cho thắng lợi ở tiền tuyến.`, a:true, e:`Đúng. Hậu phương tại chỗ và hậu phương chiến lược luôn giữ vai trò quyết định sức bền cuộc kháng chiến.` }
+        ]
+      },
+      {
+        id:`tf015`, t:4,
+        ctx:`Đọc tư liệu về công cuộc Đổi mới (1986): "Đại hội VI của Đảng Cộng sản Việt Nam (12/1986) đã nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật và đề ra đường lối Đổi mới toàn diện đất nước."`,
+        s:[
+          { t:`Đại hội VI xác định đổi mới kinh tế là trọng tâm, từng bước chuyển từ cơ chế tập trung bao cấp sang kinh tế hàng hóa nhiều thành phần.`, a:true, e:`Đúng. Trọng tâm của Đổi mới năm 1986 là giải phóng sức sản xuất, đổi mới tư duy kinh tế.` },
+          { t:`Công cuộc Đổi mới năm 1986 được thực hiện trong bối cảnh đất nước đang ổn định, tăng trưởng GDP liên tục ở mức cao.`, a:false, e:`Sai. Trước 1986, Việt Nam đang lâm vào khủng hoảng kinh tế – xã hội trầm trọng, lạm phát lên tới hàng trăm phần trăm.` },
+          { t:`Nguyên tắc của công cuộc Đổi mới là kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội, giữ vững ổn định chính trị.`, a:true, e:`Đúng. Đổi mới không phải thay đổi mục tiêu XHCN mà là tìm con đường, bước đi phù hợp để thực hiện mục tiêu đó.` },
+          { t:`Đảng chủ trương thực hiện Ba chương trình kinh tế lớn là lương thực – thực phẩm, hàng tiêu dùng và hàng xuất khẩu.`, a:true, e:`Đúng. Ba chương trình kinh tế này giải quyết những nhu cầu cấp bách nhất của đời sống nhân dân lúc bấy giờ.` }
+        ]
+      },
+      {
+        id:`tf016`, t:4,
+        ctx:`Về tiến trình Đổi mới ở Việt Nam (từ 1986 đến nay): "Công cuộc Đổi mới trải qua các giai đoạn phát triển liên tục: khởi đầu và vượt khủng hoảng (1986–1995), đẩy mạnh công nghiệp hóa – hiện đại hóa (1996–2006) và hội nhập quốc tế sâu rộng (từ 2006 đến nay)."`,
+        s:[
+          { t:`Đến năm 1995, Việt Nam đã cơ bản vượt qua cuộc khủng hoảng kinh tế – xã hội kéo dài và phá được thế bao vây cấm vận.`, a:true, e:`Đúng. Năm 1995 Việt Nam gia nhập ASEAN, bình thường hóa quan hệ với Mỹ và tạo nền tảng bước sang thời kì mới.` },
+          { t:`Việc gia nhập Tổ chức Thương mại Thế giới (WTO) năm 2007 đánh dấu bước hội nhập kinh tế quốc tế sâu rộng của Việt Nam.`, a:true, e:`Đúng. Gia nhập WTO mở rộng thị trường xuất khẩu, thu hút FDI và hoàn thiện thể chế kinh tế thị trường.` },
+          { t:`Từ năm 2008, Việt Nam vẫn nằm trong nhóm các quốc gia nghèo có thu nhập thấp nhất thế giới.`, a:false, e:`Sai. Từ năm 2008, Việt Nam đã thoát khỏi nhóm nước có thu nhập thấp, bước vào nhóm nước có thu nhập trung bình thấp.` },
+          { t:`Trong đường lối Đổi mới hiện nay, phát triển kinh tế số, kinh tế xanh và chuyển đổi số quốc gia được coi là định hướng quan trọng.`, a:true, e:`Đúng. Đây là xu hướng tất yếu để nâng cao năng suất và phát triển bền vững.` }
+        ]
+      },
+      {
+        id:`tf017`, t:4,
+        ctx:`Về thành tựu cơ bản của công cuộc Đổi mới: "Sau gần bốn thập kỉ Đổi mới, diện mạo đất nước thay đổi căn bản và toàn diện: quy mô nền kinh tế tăng mạnh, đời sống nhân dân được cải thiện rõ rệt, quốc phòng – an ninh vững chắc và vị thế quốc tế không ngừng nâng cao."`,
+        s:[
+          { t:`Việt Nam trở thành một trong những quốc gia xuất khẩu gạo, nông sản và nhiều mặt hàng công nghiệp chế biến chế tạo hàng đầu khu vực.`, a:true, e:`Đúng. Nông nghiệp đảm bảo vững chắc an ninh lương thực quốc gia và xuất khẩu lớn; công nghiệp – dịch vụ chiếm tỉ trọng chủ yếu.` },
+          { t:`Thành tựu xóa đói giảm nghèo của Việt Nam được Liên hợp quốc đánh giá là điểm sáng của thế giới.`, a:true, e:`Đúng. Việt Nam hoàn thành sớm nhiều Mục tiêu Phát triển Thiên niên kỉ (MDGs).` },
+          { t:`Trong suốt quá trình Đổi mới, khu vực kinh tế có vốn đầu tư nước ngoài (FDI) bị cấm hoàn toàn hoạt động tại Việt Nam.`, a:false, e:`Sai. Luật Đầu tư nước ngoài được ban hành ngay từ năm 1987, thu hút mạnh mẽ nguồn vốn FDI.` },
+          { t:`Công cuộc Đổi mới kết hợp chặt chẽ tăng trưởng kinh tế với thực hiện tiến bộ, công bằng xã hội và giữ gìn bản sắc văn hóa dân tộc.`, a:true, e:`Đúng. Phát triển văn hóa, con người và an sinh xã hội luôn song hành với tăng trưởng kinh tế.` }
+        ]
+      },
+      {
+        id:`tf018`, t:4,
+        ctx:`Về bài học kinh nghiệm của công cuộc Đổi mới (1986–nay): "Tổng kết thực tiễn Đổi mới, Đảng Cộng sản Việt Nam đã rút ra nhiều bài học lí luận và thực tiễn có giá trị lâu dài cho sự nghiệp xây dựng và bảo vệ Tổ quốc."`,
+        s:[
+          { t:`Đổi mới phải chủ động, không ngừng sáng tạo trên cơ sở kiên định mục tiêu độc lập dân tộc và chủ nghĩa xã hội.`, a:true, e:`Đúng. Đây là bài học hàng đầu mang tính nguyên tắc.` },
+          { t:`Đổi mới phải luôn quán triệt quan điểm "dân là gốc", vì lợi ích của nhân dân và phát huy quyền làm chủ của nhân dân.`, a:true, e:`Đúng. Nhân dân vừa là chủ thể sáng tạo, vừa là đối tượng thụ hưởng thành quả Đổi mới.` },
+          { t:`Cần đổi mới hệ thống chính trị trước một cách ồ ạt, xóa bỏ vai trò lãnh đạo của Đảng để thúc đẩy cải cách kinh tế.`, a:false, e:`Sai. Đổi mới kinh tế là trọng tâm, kết hợp đổi mới từng bước, vững chắc hệ thống chính trị dưới sự lãnh đạo của Đảng.` },
+          { t:`Kết hợp chặt chẽ sức mạnh dân tộc với sức mạnh thời đại, phát huy nội lực là quyết định và tranh thủ hiệu quả ngoại lực.`, a:true, e:`Đúng. Nội lực vững chắc giúp hội nhập quốc tế chủ động và hiệu quả.` }
+        ]
+      },
+      {
+        id:`tf019`, t:5,
+        ctx:`Về hoạt động đối ngoại của Việt Nam giai đoạn 1945–1975: "Đối ngoại luôn song hành cùng mặt trận quân sự và chính trị, góp phần tranh thủ sự đồng tình, ủng hộ rộng rãi của nhân dân tiến bộ trên toàn thế giới."`,
+        s:[
+          { t:`Đầu năm 1950, Trung Quốc và Liên Xô công nhận và thiết lập quan hệ ngoại giao với nước Việt Nam Dân chủ Cộng hòa.`, a:true, e:`Đúng. Sự kiện này giúp Việt Nam nối liền với hậu phương xã hội chủ nghĩa rộng lớn.` },
+          { t:`Hiệp định Giơ-ne-vơ (1954) và Hiệp định Pa-ri (1973) đều ghi nhận thắng lợi ngoại giao gắn liền với thắng lợi quân sự trên chiến trường.`, a:true, e:`Đúng. Chiến thắng Điện Biên Phủ (1954) và "Điện Biên Phủ trên không" (1972) là cơ sở trực tiếp cho hai hiệp định này.` },
+          { t:`Trong kháng chiến chống Mỹ, Việt Nam chỉ thiết lập quan hệ với các nước XHCN, không tranh thủ sự ủng hộ của nhân dân tiến bộ Mỹ và phương Tây.`, a:false, e:`Sai. Phong trào phản chiến của nhân dân Mỹ và nhân dân yêu chuộng hòa bình thế giới là nguồn cổ vũ lớn cho nhân dân Việt Nam.` },
+          { t:`Ngoại giao "cây tre Việt Nam" hiện đại kế thừa truyền thống kiên định về nguyên tắc nhưng mềm dẻo, linh hoạt về sách lược của cha ông và Chủ tịch Hồ Chí Minh.`, a:true, e:`Đúng. Tinh thần "vững gốc, chắc thân, cành uyển chuyển" kế thừa sâu sắc tư tưởng ngoại giao Hồ Chí Minh.` }
+        ]
+      },
+      {
+        id:`tf020`, t:5,
+        ctx:`Về cuộc đời và sự nghiệp Chủ tịch Hồ Chí Minh: "Từ năm 1911 đến năm 1930, Nguyễn Tất Thành – Nguyễn Ái Quốc đã thực hiện hành trình tìm đường cứu nước, tiếp thu chủ nghĩa Mác – Lê-nin và sáng lập Đảng Cộng sản Việt Nam."`,
+        s:[
+          { t:`Ngày 5/6/1911, Nguyễn Tất Thành rời Bến Nhà Rồng đi sang phương Tây tìm hiểu thực chất các nước tư bản đế quốc và con đường cứu nước mới.`, a:true, e:`Đúng. Người không đi theo lối mòn sang phương Đông hay cải lương mà chọn hướng đi mới sang phương Tây.` },
+          { t:`Tháng 7/1920, khi đọc Luận cương của Lê-nin, Nguyễn Ái Quốc đã tìm thấy con đường giải phóng dân tộc gắn với cách mạng vô sản.`, a:true, e:`Đúng. Sự kiện này đánh dấu bước chuyển từ chủ nghĩa yêu nước đến chủ nghĩa cộng sản.` },
+          { t:`Năm 1925, Nguyễn Ái Quốc trực tiếp thành lập Mặt trận Việt Minh tại Cao Bằng để chuẩn bị Tổng khởi nghĩa.`, a:false, e:`Sai. Năm 1925 Người thành lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu; Mặt trận Việt Minh thành lập năm 1941 tại Cao Bằng.` },
+          { t:`Đầu năm 1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất các tổ chức cộng sản, thành lập Đảng Cộng sản Việt Nam.`, a:true, e:`Đúng. Hội nghị thông qua Cương lĩnh chính trị đầu tiên do Nguyễn Ái Quốc soạn thảo.` }
+        ]
+      },
+      {
+        id:`tf021`, t:5,
+        ctx:`Về dấu ấn Hồ Chí Minh trong lòng nhân dân Việt Nam và thế giới: "Không chỉ là vị lãnh tụ kính yêu của dân tộc Việt Nam, Chủ tịch Hồ Chí Minh còn được bạn bè quốc tế ngưỡng mộ và UNESCO tôn vinh năm 1987."`,
+        s:[
+          { t:`Năm 1987, UNESCO đã vinh danh Chủ tịch Hồ Chí Minh là Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam.`, a:true, e:`Đúng. Nghị quyết của UNESCO ghi nhận những cống hiến xuất sắc của Người về văn hóa, giáo dục và nghệ thuật.` },
+          { t:`Tư tưởng Hồ Chí Minh kết tinh truyền thống văn hóa tốt đẹp của dân tộc Việt Nam với tinh hoa văn hóa nhân loại.`, a:true, e:`Đúng. Người tiếp thu có chọn lọc văn hóa phương Đông, phương Tây và chủ nghĩa Mác – Lê-nin.` },
+          { t:`Sau khi Chủ tịch Hồ Chí Minh qua đời (1969), tư tưởng và di sản của Người không còn ảnh hưởng tới công cuộc Đổi mới của Việt Nam.`, a:false, e:`Sai. Chủ nghĩa Mác – Lê-nin và Tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng và cách mạng Việt Nam.` },
+          { t:`Nhiều quốc gia trên thế giới đã xây dựng tượng đài, đặt tên đường, quảng trường và công viên mang tên Hồ Chí Minh.`, a:true, e:`Đúng. Hình ảnh Hồ Chí Minh là biểu tượng cao đẹp của hòa bình và tình đoàn kết giữa các dân tộc.` }
+        ]
+      },
+      {
+        id:`tf022`, t:1,
+        ctx:`So sánh trật tự thế giới trong và sau Chiến tranh lạnh: "Sự sụp đổ của Liên Xô (1991) đã khép lại Trật tự hai cực I-an-ta và mở ra cục diện thế giới mới trong thế kỉ XXI."`,
+        s:[
+          { t:`Trật tự hai cực I-an-ta bị chi phối sâu sắc bởi mâu thuẫn đối đầu về ý thức hệ giữa hai siêu cường Liên Xô và Mỹ.`, a:true, e:`Đúng. Hai cực đại diện cho hai hệ thống xã hội đối lập là XHCN và TBCN.` },
+          { t:`Từ sau năm 1991, các quốc gia tập trung vào phát triển kinh tế, khoa học – kĩ thuật thay vì chạy đua vũ trang đối đầu hai phe.`, a:true, e:`Đúng. Hòa bình, hợp tác và phát triển trở thành xu thế lớn của thời đại.` },
+          { t:`Sự ra đời của Tổ chức Thương mại Thế giới (WTO) năm 1995 là minh chứng cho xu thế chia cắt hoàn toàn thị trường thế giới.`, a:false, e:`Sai. WTO thúc đẩy tự do hóa thương mại và xu thế toàn cầu hóa kinh tế.` },
+          { t:`Trong xu thế đa cực, các quốc gia vừa hợp tác vừa cạnh tranh nhau để bảo vệ lợi ích quốc gia – dân tộc.`, a:true, e:`Đúng. Quan hệ quốc tế mang tính đan xen lợi ích, vừa hợp tác vừa đấu tranh.` }
+        ]
+      },
+      {
+        id:`tf023`, t:3,
+        ctx:`Về mối liên hệ giữa các cuộc kháng chiến giải phóng dân tộc (1945–1975) với Cách mạng tháng Tám năm 1945:`,
+        s:[
+          { t:`Cách mạng tháng Tám năm 1945 khai sinh chính quyền cách mạng, tạo nền tảng chính trị – pháp lí cho cuộc kháng chiến chống Pháp và chống Mỹ sau này.`, a:true, e:`Đúng. Chính quyền dân chủ nhân dân do Cách mạng tháng Tám lập nên là điểm tựa cho 30 năm đấu tranh bảo vệ độc lập.` },
+          { t:`Trong cả hai cuộc kháng chiến chống Pháp và chống Mỹ, Việt Nam đều thực hiện đường lối chiến tranh nhân dân, kết hợp đấu tranh quân sự với ngoại giao.`, a:true, e:`Đúng. Chiến tranh nhân dân toàn dân, toàn diện là nét đặc sắc xuyên suốt.` },
+          { t:`Cả cuộc kháng chiến chống Pháp (1945–1954) và chống Mỹ (1954–1975) đều chỉ diễn ra trên địa bàn miền Bắc.`, a:false, e:`Sai. Cả hai cuộc kháng chiến diễn ra trên phạm vi cả nước, trong đó chống Mỹ có mặt trận trực tiếp ác liệt tại miền Nam và chiến tranh phá hoại tại miền Bắc.` },
+          { t:`Thắng lợi năm 1975 đã kế thừa và hoàn thành trọn vẹn mục tiêu độc lập, thống nhất mà Tuyên ngôn Độc lập 1945 đề ra.`, a:true, e:`Đúng. Khát vọng "nước Việt Nam có quyền hưởng tự do và độc lập" đã trở thành hiện thực trọn vẹn trên toàn lãnh thổ.` }
+        ]
+      },
+      {
+        id:`tf024`, t:4,
+        ctx:`Về chính sách đối ngoại và hội nhập của Việt Nam thời kì Đổi mới (1986–nay): "Từ chỗ bị bao vây cấm vận trước năm 1986, Việt Nam đã từng bước mở rộng quan hệ đối ngoại, chủ động và tích cực hội nhập quốc tế toàn diện."`,
+        s:[
+          { t:`Năm 1995, Việt Nam bình thường hóa quan hệ với Hoa Kì và gia nhập ASEAN, phá vỡ hoàn toàn thế bao vây cô lập.`, a:true, e:`Đúng. Năm 1995 là dấu mốc bản lề trong quá trình hội nhập khu vực và quốc tế của Việt Nam.` },
+          { t:`Việt Nam thực hiện chính sách quốc phòng "bốn không", góp phần duy trì môi trường hòa bình, ổn định để phát triển đất nước.`, a:true, e:`Đúng. Không tham gia liên minh quân sự, không liên kết nước này chống nước kia, không cho nước ngoài đặt căn cứ, không sử dụng vũ lực.` },
+          { t:`Trong hội nhập quốc tế, Việt Nam chấp nhận đánh mất bản sắc văn hóa dân tộc để hòa tan hoàn toàn vào văn hóa toàn cầu.`, a:false, e:`Sai. Việt Nam chủ trương "hòa nhập nhưng không hòa tan", giữ gìn và phát huy bản sắc văn hóa dân tộc.` },
+          { t:`Việc tham gia lực lượng gìn giữ hòa bình Liên hợp quốc khẳng định Việt Nam là thành viên tích cực, có trách nhiệm của cộng đồng quốc tế.`, a:true, e:`Đúng. Đây là đóng góp thiết thực được Liên hợp quốc và bạn bè quốc tế đánh giá cao.` }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & BỘ SINH ĐỀ THÍCH ỨNG (SPACED REPETITION)
+    // =========================================================================
+    const TOTAL_BANK_ITEMS = MC_BANK.length + TF_BANK.length; // 124
+    const MC_PER_EXAM = 32;
+    const TF_PER_EXAM = 8;
+
+    let appState = {
+      sessionCount: 0,
+      completedSessions: 0,
+      scoreSum: 0,
+      topicFilter: `all`,
+      mode: `practice`,
+      stats: {}, // { [id]: { seen: number, wrong: number, streak: number, lastSession: number } }
+      activeExam: null // { sessionId, topicFilter, submitted, elapsedSec, items: [...] }
+    };
+
+    let timerHandle = null;
+
+    function getStat(id) {
+      if (!appState.stats[id]) {
+        appState.stats[id] = { seen: 0, wrong: 0, streak: 0, lastSession: 0 };
+      }
+      return appState.stats[id];
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildShuffledMC(q) {
+      const indexed = q.o.map((text, idx) => ({ text, isCorrect: idx === q.a }));
+      const shuffled = shuffleArray(indexed);
+      const correctIdx = shuffled.findIndex(item => item.isCorrect);
+      return {
+        type: `mc`,
+        id: q.id,
+        t: q.t,
+        q: q.q,
+        options: shuffled.map(x => x.text),
+        correctIdx: correctIdx,
+        explain: q.e,
+        userAns: null,
+        tagType: `new`,
+        prevWrong: 0
+      };
+    }
+
+    function buildTFItem(q) {
+      return {
+        type: `tf`,
+        id: q.id,
+        t: q.t,
+        ctx: q.ctx,
+        stmts: q.s.map(st => ({ text: st.t, ans: st.a, explain: st.e })),
+        userAns: [null, null, null, null],
+        tagType: `new`,
+        prevWrong: 0
+      };
+    }
+
+    function pickAdaptiveSubset(pool, count, nextSession) {
+      // Classify pool into:
+      // 1. Weak (wrong > 0 && streak < 2) -> sorted by wrong desc, then oldest lastSession
+      // 2. Unseen (seen === 0) -> randomized
+      // 3. Review (seen > 0 && !(wrong > 0 && streak < 2)) -> sorted by oldest lastSession
+      const weak = [];
+      const unseen = [];
+      const review = [];
+
+      for (let i = 0; i < pool.length; i++) {
+        const q = pool[i];
+        const st = getStat(q.id);
+        if (st.wrong > 0 && st.streak < 2) {
+          weak.push({ q, st, priority: st.wrong * 12 + (nextSession - st.lastSession) * 2 });
+        } else if (st.seen === 0) {
+          unseen.push({ q, st });
+        } else {
+          review.push({ q, st, age: nextSession - st.lastSession });
+        }
+      }
+
+      weak.sort((a, b) => b.priority - a.priority);
+      const unseenShuffled = shuffleArray(unseen);
+      review.sort((a, b) => b.age - a.age || Math.random() - 0.5);
+
+      const chosen = [];
+      const chosenIds = new Set();
+
+      // Cap weak repeats to keep ~70%+ fresh/varied unless pool is exhausted,
+      // while ensuring high-error items repeat frequently across consecutive sessions
+      const maxWeakSlots = Math.min(weak.length, Math.max(2, Math.floor(count * 0.3)));
+      for (let i = 0; i < maxWeakSlots && chosen.length < count; i++) {
+        const entry = weak[i];
+        chosen.push({ q: entry.q, tagType: `weak`, prevWrong: entry.st.wrong });
+        chosenIds.add(entry.q.id);
+      }
+
+      // Include a few spaced-review items (2 for MC, 1 for TF) from previously mastered items to reinforce memory
+      const maxReviewSlots = nextSession > 1 && review.length > 0 ? Math.min(review.length, count >= 20 ? 3 : 1) : 0;
+      const reviewTop = shuffleArray(review.slice(0, Math.min(review.length, maxReviewSlots * 3)));
+      for (let i = 0; i < maxReviewSlots && i < reviewTop.length && chosen.length < count; i++) {
+        const entry = reviewTop[i];
+        if (!chosenIds.has(entry.q.id)) {
+          chosen.push({ q: entry.q, tagType: `review`, prevWrong: entry.st.wrong });
+          chosenIds.add(entry.q.id);
+        }
+      }
+
+      // Fill remaining majority with unseen questions so every session is genuinely different
+      for (let i = 0; i < unseenShuffled.length && chosen.length < count; i++) {
+        const entry = unseenShuffled[i];
+        if (!chosenIds.has(entry.q.id)) {
+          chosen.push({ q: entry.q, tagType: `new`, prevWrong: 0 });
+          chosenIds.add(entry.q.id);
+        }
+      }
+
+      // If unseen is exhausted (user practiced all items in scope), fill from remaining weak then oldest review
+      for (let i = maxWeakSlots; i < weak.length && chosen.length < count; i++) {
+        const entry = weak[i];
+        if (!chosenIds.has(entry.q.id)) {
+          chosen.push({ q: entry.q, tagType: `weak`, prevWrong: entry.st.wrong });
+          chosenIds.add(entry.q.id);
+        }
+      }
+      for (let i = 0; i < review.length && chosen.length < count; i++) {
+        const entry = review[i];
+        if (!chosenIds.has(entry.q.id)) {
+          chosen.push({ q: entry.q, tagType: `review`, prevWrong: entry.st.wrong });
+          chosenIds.add(entry.q.id);
+        }
+      }
+
+      // Shuffle order inside the exam so weak/review questions are naturally mixed among new ones
+      return shuffleArray(chosen);
+    }
+
+    function generateExam(topicFilter) {
+      const nextSession = appState.sessionCount + 1;
+      appState.sessionCount = nextSession;
+
+      let mcPool = topicFilter === `all` ? MC_BANK : MC_BANK.filter(x => String(x.t) === String(topicFilter));
+      let tfPool = topicFilter === `all` ? TF_BANK : TF_BANK.filter(x => String(x.t) === String(topicFilter));
+
+      // If a single topic has fewer than 32 MC or 8 TF, supplement proportionally from remaining topics
+      // so the exam ALWAYS guarantees full 40 questions (32 MC + 8 TF)
+      if (mcPool.length < MC_PER_EXAM) {
+        const extraMC = MC_BANK.filter(x => String(x.t) !== String(topicFilter));
+        const pickedPrimary = pickAdaptiveSubset(mcPool, mcPool.length, nextSession);
+        const pickedExtra = pickAdaptiveSubset(extraMC, MC_PER_EXAM - mcPool.length, nextSession);
+        mcPool = pickedPrimary.concat(pickedExtra);
+      } else {
+        mcPool = pickAdaptiveSubset(mcPool, MC_PER_EXAM, nextSession);
+      }
+
+      if (tfPool.length < TF_PER_EXAM) {
+        const extraTF = TF_BANK.filter(x => String(x.t) !== String(topicFilter));
+        const pickedPrimaryTF = pickAdaptiveSubset(tfPool, tfPool.length, nextSession);
+        const pickedExtraTF = pickAdaptiveSubset(extraTF, TF_PER_EXAM - tfPool.length, nextSession);
+        tfPool = pickedPrimaryTF.concat(pickedExtraTF);
+      } else {
+        tfPool = pickAdaptiveSubset(tfPool, TF_PER_EXAM, nextSession);
+      }
+
+      const mcItems = mcPool.map(entry => {
+        const item = buildShuffledMC(entry.q);
+        item.tagType = entry.tagType;
+        item.prevWrong = entry.prevWrong;
+        return item;
+      });
+
+      const tfItems = tfPool.map(entry => {
+        const item = buildTFItem(entry.q);
+        item.tagType = entry.tagType;
+        item.prevWrong = entry.prevWrong;
+        return item;
+      });
+
+      appState.activeExam = {
+        sessionId: nextSession,
+        topicFilter: topicFilter,
+        submitted: false,
+        elapsedSec: 0,
+        items: mcItems.concat(tfItems)
+      };
+    }
+
+    // =========================================================================
+    // PERSISTENCE SHIM
+    // =========================================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback if outside host
+      }
+    }
+
+    // =========================================================================
+    // RENDERING & INTERACTION
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function startTimer() {
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        if (!appState.activeExam || appState.activeExam.submitted) return;
+        appState.activeExam.elapsedSec += 1;
+        const el = document.getElementById(`timer-display`);
+        if (el) el.textContent = `THỜI GIAN: ${formatTime(appState.activeExam.elapsedSec)}`;
+      }, 1000);
+    }
+
+    function isItemAnswered(item) {
+      if (item.type === `mc`) return item.userAns !== null;
+      return item.userAns.every(v => v !== null);
+    }
+
+    function getItemTagBadge(item) {
+      if (item.tagType === `weak`) {
+        return `<span class="badge badge-weak">Hay sai ×${item.prevWrong}</span>`;
+      }
+      if (item.tagType === `review`) {
+        return `<span class="badge badge-review">Nhắc lại</span>`;
+      }
+      return `<span class="badge badge-new">Câu mới</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderExam() {
+      const exam = appState.activeExam;
+      if (!exam) return;
+
+      const mcList = document.getElementById(`mc-list`);
+      const tfList = document.getElementById(`tf-list`);
+      if (!mcList || !tfList) return;
+
+      const showInstant = appState.mode === `practice`;
+      const letters = [`A`, `B`, `C`, `D`];
+      const tfLetters = [`a`, `b`, `c`, `d`];
+
+      let mcHtml = ``;
+      let tfHtml = ``;
+
+      exam.items.forEach((item, idx) => {
+        const qNum = idx + 1;
+        const answered = isItemAnswered(item);
+        const reveal = exam.submitted || (showInstant && answered);
+
+        if (item.type === `mc`) {
+          let cardStateClass = ``;
+          if (reveal && item.userAns !== null) {
+            cardStateClass = item.userAns === item.correctIdx ? `is-correct` : `is-wrong`;
+          } else if (exam.submitted && item.userAns === null) {
+            cardStateClass = `is-wrong`;
+          }
+
+          const optsHtml = item.options.map((optText, oIdx) => {
+            let cls = `mc-opt`;
+            if (item.userAns === oIdx) cls += ` selected`;
+            if (reveal) {
+              if (oIdx === item.correctIdx) cls += ` correct-ans`;
+              else if (item.userAns === oIdx && oIdx !== item.correctIdx) cls += ` wrong-ans`;
+            }
+            const disabledAttr = exam.submitted ? `disabled` : ``;
+            return `<button type="button" class="${cls}" ${disabledAttr} onclick="selectMC(${idx}, ${oIdx})">
+              <span class="opt-letter">${letters[oIdx]}</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>`;
+          }).join(``);
+
+          const explainHtml = reveal
+            ? `<div class="explain-box">
+                <div class="explain-title">Đáp án đúng: ${letters[item.correctIdx]} — Giải thích</div>
+                <div>${escapeHtml(item.explain)}</div>
+              </div>`
+            : ``;
+
+          mcHtml += `<article class="q-card ${cardStateClass}" id="q-card-${idx}">
+            <div class="q-meta">
+              <div class="q-tags">
+                <span class="q-num">Câu ${qNum}</span>
+                ${getItemTagBadge(item)}
+                <span class="badge badge-topic">${escapeHtml(TOPIC_NAMES[item.t])}</span>
+              </div>
+            </div>
+            <p class="q-stem">${escapeHtml(item.q)}</p>
+            <div class="mc-options">${optsHtml}</div>
+            ${explainHtml}
+          </article>`;
+        } else {
+          let rightCount = 0;
+          item.stmts.forEach((st, sIdx) => {
+            if (item.userAns[sIdx] === st.ans) rightCount += 1;
+          });
+
+          let cardStateClass = ``;
+          if (reveal) {
+            if (rightCount === 4) cardStateClass = `is-correct`;
+            else if (rightCount === 0) cardStateClass = `is-wrong`;
+            else cardStateClass = `is-partial`;
+          }
+
+          const stmtsHtml = item.stmts.map((st, sIdx) => {
+            const uVal = item.userAns[sIdx];
+            const revealRow = exam.submitted || (showInstant && uVal !== null);
+            let rowCls = `tf-row`;
+            if (revealRow) {
+              rowCls += uVal === st.ans ? ` is-right` : ` is-wrong`;
+            }
+
+            let trueBtnCls = `tf-btn`;
+            let falseBtnCls = `tf-btn`;
+            if (uVal === true) trueBtnCls += ` active-true`;
+            if (uVal === false) falseBtnCls += ` active-false`;
+
+            if (revealRow) {
+              if (st.ans === true) trueBtnCls = `tf-btn correct-mark`;
+              else if (uVal === true) trueBtnCls = `tf-btn wrong-mark`;
+
+              if (st.ans === false) falseBtnCls = `tf-btn correct-mark`;
+              else if (uVal === false) falseBtnCls = `tf-btn wrong-mark`;
+            }
+
+            const disabledAttr = exam.submitted ? `disabled` : ``;
+            return `<div class="${rowCls}">
+              <div class="tf-stmt"><span class="tf-letter">${tfLetters[sIdx]})</span>${escapeHtml(st.text)}</div>
+              <div class="tf-btns">
+                <button type="button" class="${trueBtnCls}" ${disabledAttr} onclick="selectTF(${idx}, ${sIdx}, true)">Đúng</button>
+                <button type="button" class="${falseBtnCls}" ${disabledAttr} onclick="selectTF(${idx}, ${sIdx}, false)">Sai</button>
+              </div>
+            </div>`;
+          }).join(``);
+
+          const explainHtml = reveal
+            ? `<div class="explain-box">
+                <div class="explain-title">Đáp án chi tiết (${rightCount}/4 ý đúng)</div>
+                <ul class="explain-tf-list">
+                  ${item.stmts.map((st, sIdx) => `<li><strong>${tfLetters[sIdx]}) ${st.ans ? `Đúng` : `Sai`}:</strong> ${escapeHtml(st.explain)}</li>`).join(``)}
+                </ul>
+              </div>`
+            : ``;
+
+          tfHtml += `<article class="q-card ${cardStateClass}" id="q-card-${idx}">
+            <div class="q-meta">
+              <div class="q-tags">
+                <span class="q-num">Câu ${qNum}</span>
+                ${getItemTagBadge(item)}
+                <span class="badge badge-topic">${escapeHtml(TOPIC_NAMES[item.t])}</span>
+              </div>
+            </div>
+            <div class="q-context">${escapeHtml(item.ctx)}</div>
+            <div class="tf-list">${stmtsHtml}</div>
+            ${explainHtml}
+          </article>`;
+        }
+      });
+
+      mcList.innerHTML = mcHtml;
+      tfList.innerHTML = tfHtml;
+
+      updateNavAndStats();
+    }
+
+    function updateNavAndStats() {
+      const exam = appState.activeExam;
+      if (!exam) return;
+
+      const navMc = document.getElementById(`nav-mc`);
+      const navTf = document.getElementById(`nav-tf`);
+      const showInstant = appState.mode === `practice`;
+
+      let answeredCount = 0;
+      let newCount = 0;
+      let reviewCount = 0;
+      let weakCount = 0;
+
+      let navMcHtml = ``;
+      let navTfHtml = ``;
+
+      exam.items.forEach((item, idx) => {
+        if (item.tagType === `new`) newCount += 1;
+        else if (item.tagType === `review`) reviewCount += 1;
+        else weakCount += 1;
+
+        const answered = isItemAnswered(item);
+        const partialTF = item.type === `tf` && !answered && item.userAns.some(v => v !== null);
+        if (answered) answeredCount += 1;
+
+        const reveal = exam.submitted || (showInstant && answered);
+        let cls = `nav-dot`;
+        if (item.tagType === `weak`) cls += ` is-weak-marker`;
+
+        if (reveal) {
+          if (item.type === `mc`) {
+            cls += item.userAns === item.correctIdx ? ` right` : ` wrong`;
+          } else {
+            const rc = item.stmts.filter((st, sIdx) => item.userAns[sIdx] === st.ans).length;
+            if (rc === 4) cls += ` right`;
+            else if (rc === 0) cls += ` wrong`;
+            else cls += ` partial`;
+          }
+        } else if (answered) {
+          cls += ` done`;
+        } else if (partialTF) {
+          cls += ` partial`;
+        }
+
+        const btnHtml = `<button type="button" class="${cls}" onclick="scrollToQuestion(${idx})" title="Đi tới Câu ${idx + 1}">${idx + 1}</button>`;
+        if (item.type === `mc`) navMcHtml += btnHtml;
+        else navTfHtml += btnHtml;
+      });
+
+      if (navMc) navMc.innerHTML = navMcHtml;
+      if (navTf) navTf.innerHTML = navTfHtml;
+
+      const navCountEl = document.getElementById(`nav-answered-count`);
+      if (navCountEl) navCountEl.textContent = `${answeredCount}/40`;
+
+      const curProgEl = document.getElementById(`kpi-current-progress`);
+      if (curProgEl) curProgEl.textContent = `${answeredCount} / 40`;
+
+      const mixEl = document.getElementById(`deck-composition-note`);
+      if (mixEl) {
+        mixEl.textContent = `Đề #${exam.sessionId} gồm: ${newCount} câu mới chưa từng làm, ${weakCount} câu bạn từng làm sai được lặp lại để khắc sâu, và ${reviewCount} câu nhắc lại kiến thức cũ.`;
+      }
+
+      const headerMeta = document.getElementById(`header-session-meta`);
+      if (headerMeta) {
+        headerMeta.textContent = `LƯỢT THI #${exam.sessionId} · 40 CÂU THÍCH ỨNG`;
+      }
+
+      const timerEl = document.getElementById(`timer-display`);
+      if (timerEl) timerEl.textContent = `THỜI GIAN: ${formatTime(exam.elapsedSec)}`;
+
+      const submitBtn = document.getElementById(`btn-submit-exam`);
+      const submitLabel = document.getElementById(`btn-submit-label`);
+      if (submitBtn) {
+        submitBtn.disabled = exam.submitted;
+      }
+      if (submitLabel) {
+        submitLabel.textContent = exam.submitted ? `Đã nộp bài` : `Nộp bài & Chấm điểm`;
+      }
+
+      renderDashboardKPIs();
+    }
+
+    function renderDashboardKPIs() {
+      const seenCount = Object.keys(appState.stats).filter(id => appState.stats[id].seen > 0).length;
+      const pct = Math.round((seenCount / TOTAL_BANK_ITEMS) * 100);
+
+      const covEl = document.getElementById(`kpi-coverage`);
+      if (covEl) covEl.textContent = `${seenCount} / ${TOTAL_BANK_ITEMS}`;
+      const barEl = document.getElementById(`kpi-coverage-bar`);
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      const sessEl = document.getElementById(`kpi-sessions`);
+      if (sessEl) sessEl.textContent = String(appState.completedSessions);
+
+      const avgEl = document.getElementById(`kpi-avg-score`);
+      if (avgEl) {
+        avgEl.textContent = appState.completedSessions > 0
+          ? `Điểm trung bình: ${(appState.scoreSum / appState.completedSessions).toFixed(2)} / 10`
+          : `Điểm trung bình: —`;
+      }
+
+      // Build Weak List
+      const allMap = {};
+      MC_BANK.forEach(q => { allMap[q.id] = { text: q.q, topic: q.t, type: `Nhiều lựa chọn` }; });
+      TF_BANK.forEach(q => { allMap[q.id] = { text: q.ctx, topic: q.t, type: `Đúng / Sai` }; });
+
+      const weakEntries = Object.keys(appState.stats)
+        .map(id => ({ id, st: appState.stats[id], meta: allMap[id] }))
+        .filter(x => x.meta && x.st.wrong > 0 && x.st.streak < 2)
+        .sort((a, b) => b.st.wrong - a.st.wrong || a.st.streak - b.st.streak);
+
+      const weakCountEl = document.getElementById(`kpi-weak-count`);
+      if (weakCountEl) weakCountEl.textContent = String(weakEntries.length);
+      const weakBadgeEl = document.getElementById(`weak-badge-count`);
+      if (weakBadgeEl) weakBadgeEl.textContent = `${weakEntries.length} câu`;
+
+      const weakListEl = document.getElementById(`weak-list-container`);
+      if (weakListEl) {
+        if (weakEntries.length === 0) {
+          weakListEl.innerHTML = `<div class="empty-state">Chưa có câu sai nào cần ôn gấp. Hệ thống sẽ tự động ghi nhận khi bạn nộp bài.</div>`;
+        } else {
+          weakListEl.innerHTML = weakEntries.slice(0, 15).map(x => `
+            <div class="weak-item">
+              <div class="weak-item-top">
+                <span class="badge badge-weak">Sai ${x.st.wrong} lần</span>
+                <span class="dossier-meta">Chuỗi đúng: ${x.st.streak}/2</span>
+              </div>
+              <div>${escapeHtml(x.meta.text.length > 95 ? x.meta.text.slice(0, 95) + `…` : x.meta.text)}</div>
+            </div>
+          `).join(``);
+        }
+      }
+    }
+
+    // =========================================================================
+    // USER HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================================
+    function selectMC(itemIdx, optIdx) {
+      const exam = appState.activeExam;
+      if (!exam || exam.submitted) return;
+      const item = exam.items[itemIdx];
+      if (!item || item.type !== `mc`) return;
+      item.userAns = optIdx;
+      renderExam();
+      persistState();
+    }
+
+    function selectTF(itemIdx, stmtIdx, val) {
+      const exam = appState.activeExam;
+      if (!exam || exam.submitted) return;
+      const item = exam.items[itemIdx];
+      if (!item || item.type !== `tf`) return;
+      item.userAns[stmtIdx] = val;
+      renderExam();
+      persistState();
+    }
+
+    function submitExam() {
+      const exam = appState.activeExam;
+      if (!exam || exam.submitted) return;
+
+      exam.submitted = true;
+      let mcCorrect = 0;
+      let tfStmtCorrect = 0;
+      let tfScore = 0;
+      let fullCorrectQuestions = 0;
+      let addedToWeak = 0;
+
+      // Scoring: 32 MC × 0.1875 = 6.0 pts; 8 TF × 0.50 = 4.0 pts -> Total 10.00 pts
+      // TF partial scoring per GDPT 2018 proportions: 1/4 = 10%, 2/4 = 25%, 3/4 = 50%, 4/4 = 100% of 0.50
+      const tfScale = [0, 0.05, 0.125, 0.25, 0.5];
+
+      exam.items.forEach(item => {
+        const st = getStat(item.id);
+        st.seen += 1;
+        st.lastSession = exam.sessionId;
+
+        if (item.type === `mc`) {
+          const isOk = item.userAns === item.correctIdx;
+          if (isOk) {
+            mcCorrect += 1;
+            fullCorrectQuestions += 1;
+            st.streak += 1;
+          } else {
+            st.wrong += 1;
+            st.streak = 0;
+            addedToWeak += 1;
+          }
+        } else {
+          let rc = 0;
+          item.stmts.forEach((stmt, sIdx) => {
+            if (item.userAns[sIdx] === stmt.ans) rc += 1;
+          });
+          tfStmtCorrect += rc;
+          tfScore += tfScale[rc];
+          if (rc === 4) {
+            fullCorrectQuestions += 1;
+            st.streak += 1;
+          } else {
+            // Sai nhiều ý sẽ tăng trọng số sai cao hơn để lặp lại nhiều lần hơn
+            st.wrong += (rc <= 1 ? 2 : 1);
+            st.streak = 0;
+            addedToWeak += 1;
+          }
+        }
+      });
+
+      const totalScore = Math.min(10, mcCorrect * 0.1875 + tfScore);
+      appState.completedSessions += 1;
+      appState.scoreSum += totalScore;
+
+      // Show Result Banner
+      const banner = document.getElementById(`result-banner`);
+      if (banner) banner.classList.remove(`hidden`);
+
+      const scoreEl = document.getElementById(`result-score-ten`);
+      if (scoreEl) scoreEl.textContent = `${totalScore.toFixed(2)} / 10`;
+
+      const rawEl = document.getElementById(`result-raw-count`);
+      if (rawEl) rawEl.textContent = `${fullCorrectQuestions}/40 câu đạt điểm tối đa`;
+
+      const mcStatEl = document.getElementById(`result-mc-stat`);
+      if (mcStatEl) mcStatEl.textContent = `${mcCorrect} / 32 đúng`;
+
+      const tfStatEl = document.getElementById(`result-tf-stat`);
+      if (tfStatEl) tfStatEl.textContent = `${tfStmtCorrect} / 32 ý đúng`;
+
+      const srsStatEl = document.getElementById(`result-srs-stat`);
+      if (srsStatEl) srsStatEl.textContent = `${addedToWeak} câu cần lặp lại`;
+
+      const titleEl = document.getElementById(`result-summary-title`);
+      if (titleEl) {
+        titleEl.textContent = totalScore >= 8
+          ? `Xuất sắc! Đạt ${totalScore.toFixed(2)} điểm ở lượt thi #${exam.sessionId}`
+          : totalScore >= 5
+            ? `Hoàn thành tốt lượt thi #${exam.sessionId} — Hãy củng cố các câu sai`
+            : `Hoàn thành lượt thi #${exam.sessionId} — Hệ thống đã lưu câu sai để bạn ôn lại`;
+      }
+
+      const noteEl = document.getElementById(`result-summary-note`);
+      if (noteEl) {
+        noteEl.textContent = `Thời gian làm bài: ${formatTime(exam.elapsedSec)}. Những câu làm sai đã được tăng trọng số ưu tiên xuất hiện lại trong đề 40 câu kế tiếp.`;
+      }
+
+      renderExam();
+      persistState();
+      if (banner) banner.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function startNewExam() {
+      const topicEl = document.getElementById(`select-topic`);
+      const topic = topicEl ? topicEl.value : `all`;
+      appState.topicFilter = topic;
+
+      const banner = document.getElementById(`result-banner`);
+      if (banner) banner.classList.add(`hidden`);
+
+      generateExam(topic);
+      renderExam();
+      persistState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function handleConfigChange() {
+      startNewExam();
+    }
+
+    function handleModeChange() {
+      const modeEl = document.getElementById(`select-mode`);
+      appState.mode = modeEl ? modeEl.value : `practice`;
+      renderExam();
+      persistState();
+    }
+
+    function scrollToQuestion(idx) {
+      const el = document.getElementById(`q-card-${idx}`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function scrollToFirstWrong() {
+      const wrongEl = document.querySelector(`.q-card.is-wrong, .q-card.is-partial`);
+      if (wrongEl) wrongEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấn lại để xác nhận xóa`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i> Đặt lại lịch sử`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i> Đặt lại lịch sử`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState = {
+        sessionCount: 0,
+        completedSessions: 0,
+        scoreSum: 0,
+        topicFilter: appState.topicFilter,
+        mode: appState.mode,
+        stats: {},
+        activeExam: null
+      };
+
+      const banner = document.getElementById(`result-banner`);
+      if (banner) banner.classList.add(`hidden`);
+
+      generateExam(appState.topicFilter);
+      renderExam();
+      persistState();
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (err) {
+        // Ignore and start fresh
+      }
+
+      const topicEl = document.getElementById(`select-topic`);
+      if (topicEl && appState.topicFilter) topicEl.value = appState.topicFilter;
+
+      const modeEl = document.getElementById(`select-mode`);
+      if (modeEl && appState.mode) modeEl.value = appState.mode;
+
+      if (!appState.activeExam || !Array.isArray(appState.activeExam.items) || appState.activeExam.items.length !== 40) {
+        generateExam(appState.topicFilter);
+      }
+
+      if (appState.activeExam && appState.activeExam.submitted) {
+        const banner = document.getElementById(`result-banner`);
+        if (banner) banner.classList.remove(`hidden`);
+      }
+
+      renderExam();
+      startTimer();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
